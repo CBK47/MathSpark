@@ -34,6 +34,7 @@ PARAMS = dict(k=8, m=30,
               stall=200,           # batches without a new chain-best before that chain restarts
               steps=0,             # flips per chain per batch; 0 = adapt to wall time (not
                                    # reproducible), N > 0 = fixed, so a seed replays exactly
+              vertex_prob=0.0,     # probability of deleting/re-adding a vertex with random edges
               verify_cap_s=1800,   # refuse exact verification estimated longer than this on 20 cores
               seed=0)
 
@@ -52,12 +53,12 @@ def popcount(x):
 
 
 @njit(cache=True)
-def count_reg(adj, S, U, s, r, cap, stack):
+def count_reg(adj, S, U, s, r, cap, stack, witness=None):
     """# of r-regular induced subgraphs T on exactly s vertices with S <= T <= S|U (stops at
     cap). Fixing s as well as r makes the pruning self-complementary: each member of T has
     exactly r neighbours and exactly q = s-1-r non-neighbours in T, so sparse and dense
     cases both propagate. Iterative DFS; `stack` is scratch (n+2, 2) int64 (recursion +
-    numba cache is fragile)."""
+    numba cache is fragile). Optional `witness` receives the last subset found."""
     q = s - 1 - r
     total = 0
     stack[0, 0], stack[0, 1], sp = S, U, 1
@@ -126,6 +127,8 @@ def count_reg(adj, S, U, s, r, cap, stack):
             continue
         if U == 0:
             if popcount(S) == s:                 # last pass checked dS == r for all of S
+                if witness is not None:
+                    witness[0] = S
                 total += 1
                 if total >= cap:
                     return total
@@ -171,20 +174,43 @@ def rnd(st, c):
     return ((x >> 11) & ((1 << 53) - 1)) / 9007199254740992.0
 
 
+@njit(cache=True)
+def replace_vertex(adj, u, row):
+    """Re-add u with the supplied neighbours, preserving the graph on all other vertices."""
+    row &= ((1 << len(adj)) - 1) & ~(1 << u)
+    adj[u] = row
+    for v in range(len(adj)):
+        adj[v] &= ~(1 << u)
+        if row & (1 << v):
+            adj[v] |= 1 << u
+
+
 @njit(cache=True, parallel=True)
-def run_chains(adjs, costs, temps, rng, best_costs, best_adjs, n, k, cap, steps):
+def run_chains(adjs, costs, temps, rng, best_costs, best_adjs, n, k, cap, steps, vertex_prob=0.0):
     for c in prange(adjs.shape[0]):
         adj = adjs[c]
         cost = costs[c]
         for _ in range(steps):
             u = int(rnd(rng, c) * n)
-            v = int(rnd(rng, c) * (n - 1))
-            v += v >= u
-            S = (1 << u) | (1 << v)
-            before = count_with(adj, n, S, k, cap)
-            adj[u] ^= 1 << v
-            adj[v] ^= 1 << u
-            delta = count_with(adj, n, S, k, cap) - before
+            vertex_move = vertex_prob > 0 and rnd(rng, c) < vertex_prob
+            if vertex_move:
+                old_row = adj[u]
+                row = 0
+                for v in range(n):
+                    if v != u and rnd(rng, c) < 0.5:
+                        row |= 1 << v
+                # Full recount avoids subtracting capped incident-subgraph counts.
+                cost = count_with(adj, n, 0, k, cap)
+                replace_vertex(adj, u, row)
+                delta = count_with(adj, n, 0, k, cap) - cost
+            else:
+                v = int(rnd(rng, c) * (n - 1))
+                v += v >= u
+                S = (1 << u) | (1 << v)
+                before = count_with(adj, n, S, k, cap)
+                adj[u] ^= 1 << v
+                adj[v] ^= 1 << u
+                delta = count_with(adj, n, S, k, cap) - before
             if delta <= 0 or rnd(rng, c) < np.exp(-delta / temps[c]):
                 cost += delta
                 if cost < best_costs[c]:
@@ -197,8 +223,11 @@ def run_chains(adjs, costs, temps, rng, best_costs, best_adjs, n, k, cap, steps)
                     if cost == 0:
                         break
             else:
-                adj[u] ^= 1 << v
-                adj[v] ^= 1 << u
+                if vertex_move:
+                    replace_vertex(adj, u, old_row)
+                else:
+                    adj[u] ^= 1 << v
+                    adj[v] ^= 1 << u
         costs[c] = count_with(adj, n, 0, k, cap)   # resync the running cost every batch
 
 
@@ -303,8 +332,7 @@ def init_graph(n, mode, rng, start=""):
     adj = np.zeros(n, np.int64)
     E = set()
     if start:
-        # ponytail: seed vertices keep their labels 0..m0-1; Dyson-McKay also delete and
-        # re-add vertices, here SA flips do that job.
+        # Seed vertices keep their labels 0..m0-1.
         base, E = decode(start)
         assert base <= n, "start graph larger than m"
     elif mode == "lex":
@@ -332,6 +360,8 @@ def search(params, budget_s, log):
     k, n = int(params["k"]), int(params["m"])
     assert 1 <= k <= n <= 62, "need 1 <= k <= m <= 62 (int64 bitsets)"
     cap, stall = int(params["cap"]), int(params["stall"])
+    vertex_prob = float(params.get("vertex_prob", 0))
+    assert 0 <= vertex_prob <= 1, "vertex_prob must be in [0, 1]"
     rng = np.random.default_rng(params["seed"])
     C = int(params["chains"]) or get_num_threads()
     temps = np.geomspace(float(params["t_lo"]), float(params["t_hi"]), C) if C > 1 \
@@ -356,7 +386,7 @@ def search(params, budget_s, log):
         if c0 + 1.5 * per * steps > deadline:
             break                                 # next batch would overrun the budget
         prev = best_costs.copy()
-        run_chains(adjs, costs, temps, lrng, best_costs, best_adjs, n, k, cap, steps)
+        run_chains(adjs, costs, temps, lrng, best_costs, best_adjs, n, k, cap, steps, vertex_prob)
         dt = time.time() - c0
         per = dt / steps                          # seconds per step, predicts the next batch
         iters += steps * C
