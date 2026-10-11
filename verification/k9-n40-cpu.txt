@@ -1,0 +1,30 @@
+graph #1: m=40 edges=390
+  degree sequence: 22 17 23 12 13 24 13 13 9 28 26 12 26 15 11 28 13 8 10 28 31 19 20 24 22 32 15 30 23 24 29 23 24 16 16 10 18 23 15 15
+  threshold k=8 method=both threads=6 chunks=4096 chunk_size=2^28
+  integrity: visited=1099511627776 (2^40=1099511627776) per-size==binomial:yes mask-sum:ok chunk-end-errors=0 plane-errors=0 -> ok
+  subsets with |S|>=k tested: 1099488385737
+  [pop] regular induced subgraphs with |S|>=8: 2016  (largest size found: 8)
+  [bs ] regular induced subgraphs with |S|>=8: 2016  (largest size found: 8)
+  per-subset pop/bs disagreements: 0
+  histogram (size, degree): count  [pop | bs]
+    s= 8 d= 0 : 193 | 193
+    s= 8 d= 1 : 795 | 795
+    s= 8 d= 2 : 129 | 129
+    s= 8 d= 3 : 164 | 164
+    s= 8 d= 4 : 139 | 139
+    s= 8 d= 5 : 140 | 140
+    s= 8 d= 6 : 298 | 298
+    s= 8 d= 7 : 158 | 158
+  examples (re-verified naively):
+    S={5,9,12,15,23,24,27,29} induced degrees=[7,7,7,7,7,7,7,7]
+    S={9,15,19,20,23,24,27,29} induced degrees=[7,7,7,7,7,7,7,7]
+    S={5,9,15,20,23,24,27,29} induced degrees=[7,7,7,7,7,7,7,7]
+    S={2,5,10,15,20,24,27,29} induced degrees=[7,7,7,7,7,7,7,7]
+    S={5,9,10,15,20,24,27,29} induced degrees=[7,7,7,7,7,7,7,7]
+    S={9,10,15,19,20,24,27,29} induced degrees=[7,7,7,7,7,7,7,7]
+    S={2,10,15,19,20,24,27,29} induced degrees=[7,7,7,7,7,7,7,7]
+    S={5,9,10,12,15,24,27,29} induced degrees=[7,7,7,7,7,7,7,7]
+    S={5,9,12,15,23,25,27,29} induced degrees=[7,7,7,7,7,7,7,7]
+    S={9,15,19,20,23,25,27,29} induced degrees=[7,7,7,7,7,7,7,7]
+  wall time: 935.298 s
+SUMMARY graphs=1 with_no_regular_ge_k=0 with_regular_ge_k=1 integrity_failures=0 graphs_with_method_mismatch=0

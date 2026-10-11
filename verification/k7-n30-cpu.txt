@@ -1,0 +1,17 @@
+graph #1: m=30 edges=227
+  degree sequence: 11 17 24 13 12 9 21 9 20 21 12 6 10 9 13 14 12 19 24 19 17 21 15 15 17 23 9 17 9 16
+  threshold k=6 method=both threads=4 chunks=4096 chunk_size=2^18
+  integrity: visited=1073741824 (2^30=1073741824) per-size==binomial:yes mask-sum:ok chunk-end-errors=0 plane-errors=0 -> ok
+  subsets with |S|>=k tested: 1073567387
+  [pop] regular induced subgraphs with |S|>=6: 2292  (largest size found: 6)
+  [bs ] regular induced subgraphs with |S|>=6: 2292  (largest size found: 6)
+  per-subset pop/bs disagreements: 0
+  histogram (size, degree): count  [pop | bs]
+    s= 6 d= 0 : 130 | 130
+    s= 6 d= 1 : 496 | 496
+    s= 6 d= 2 : 129 | 129
+    s= 6 d= 3 : 293 | 293
+    s= 6 d= 4 : 1082 | 1082
+    s= 6 d= 5 : 162 | 162
+  wall time: 6.593 s
+SUMMARY graphs=1 with_no_regular_ge_k=0 with_regular_ge_k=1 integrity_failures=0 graphs_with_method_mismatch=0

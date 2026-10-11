@@ -1,0 +1,27 @@
+graph #1: m=42 edges=435
+  degree sequence: 20 15 29 10 13 23 16 16 10 36 24 13 28 13 14 29 13 12 15 29 32 18 18 21 22 29 12 32 30 27 29 26 26 16 20 10 18 25 14 15 28 24
+  threshold k=9 method=both threads=18 chunks=4096 chunk_size=2^30
+  integrity: visited=4398046511104 (2^42=4398046511104) per-size==binomial:yes mask-sum:ok chunk-end-errors=0 plane-errors=0 -> ok
+  subsets with |S|>=k tested: 4397895281823
+  [pop] regular induced subgraphs with |S|>=9: 328  (largest size found: 9)
+  [bs ] regular induced subgraphs with |S|>=9: 328  (largest size found: 9)
+  per-subset pop/bs disagreements: 0
+  histogram (size, degree): count  [pop | bs]
+    s= 9 d= 0 : 101 | 101
+    s= 9 d= 2 : 30 | 30
+    s= 9 d= 4 : 54 | 54
+    s= 9 d= 6 : 46 | 46
+    s= 9 d= 8 : 97 | 97
+  examples (re-verified naively):
+    S={3,4,8,11,13,14,16,17,18} induced degrees=[0,0,0,0,0,0,0,0,0]
+    S={3,8,11,13,14,16,17,18,23} induced degrees=[0,0,0,0,0,0,0,0,0]
+    S={3,8,11,13,14,16,17,18,26} induced degrees=[0,0,0,0,0,0,0,0,0]
+    S={12,18,19,21,22,24,25,27,28} induced degrees=[6,6,6,6,6,6,6,6,6]
+    S={2,5,9,12,15,23,25,28,29} induced degrees=[8,8,8,8,8,8,8,8,8]
+    S={2,9,15,19,20,23,25,28,29} induced degrees=[8,8,8,8,8,8,8,8,8]
+    S={2,5,9,15,20,23,25,28,29} induced degrees=[8,8,8,8,8,8,8,8,8]
+    S={2,5,9,10,15,20,25,28,29} induced degrees=[8,8,8,8,8,8,8,8,8]
+    S={2,9,10,15,19,20,25,28,29} induced degrees=[8,8,8,8,8,8,8,8,8]
+    S={2,5,9,10,12,15,25,28,29} induced degrees=[8,8,8,8,8,8,8,8,8]
+  wall time: 1838.834 s
+SUMMARY graphs=1 with_no_regular_ge_k=0 with_regular_ge_k=1 integrity_failures=0 graphs_with_method_mismatch=0
