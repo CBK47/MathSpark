@@ -1,0 +1,31 @@
+INPUT_SHA256=0edeb9f66145d39e2fd24e293b502756dd1ce37fbeb295ceb6ddc57dd01ecde3
+graph #1: m=42 edges=439
+  degree sequence: 26 17 21 13 10 28 17 14 11 28 26 8 24 16 9 32 15 10 13 30 32 21 20 31 29 31 18 24 28 29 23 26 24 14 19 11 24 25 16 16 28 21
+  threshold k=8 method=both threads=10 chunks=4096 chunk_size=2^30
+  integrity: visited=4398046511104 (2^42=4398046511104) per-size==binomial:yes mask-sum:ok chunk-end-errors=0 plane-errors=0 -> ok
+  subsets with |S|>=k tested: 4398013312008
+  [pop] regular induced subgraphs with |S|>=8: 2877  (largest size found: 8)
+  [bs ] regular induced subgraphs with |S|>=8: 2877  (largest size found: 8)
+  per-subset pop/bs disagreements: 0
+  histogram (size, degree): count  [pop | bs]
+    s= 8 d= 0 : 206 | 206
+    s= 8 d= 1 : 459 | 459
+    s= 8 d= 2 : 107 | 107
+    s= 8 d= 3 : 193 | 193
+    s= 8 d= 4 : 331 | 331
+    s= 8 d= 5 : 165 | 165
+    s= 8 d= 6 : 1117 | 1117
+    s= 8 d= 7 : 299 | 299
+  examples (re-verified naively):
+    S={5,7,8,15,21,23,30,31} induced degrees=[5,5,5,5,5,5,5,5]
+    S={0,1,9,20,21,23,30,31} induced degrees=[6,6,6,6,6,6,6,6]
+    S={0,1,9,15,20,23,30,31} induced degrees=[6,6,6,6,6,6,6,6]
+    S={0,1,9,19,20,23,30,31} induced degrees=[6,6,6,6,6,6,6,6]
+    S={0,1,5,9,15,23,30,31} induced degrees=[6,6,6,6,6,6,6,6]
+    S={5,9,10,20,25,27,30,31} induced degrees=[7,7,7,7,7,7,7,7]
+    S={5,9,10,20,24,27,30,31} induced degrees=[7,7,7,7,7,7,7,7]
+    S={12,13,24,25,27,28,30,31} induced degrees=[6,6,6,6,6,6,6,6]
+    S={13,15,24,25,27,28,30,31} induced degrees=[6,6,6,6,6,6,6,6]
+    S={19,23,24,25,27,28,30,31} induced degrees=[6,6,6,6,6,6,6,6]
+  wall time: 2095.811 s
+SUMMARY graphs=1 with_no_regular_ge_k=0 with_regular_ge_k=1 integrity_failures=0 graphs_with_method_mismatch=0

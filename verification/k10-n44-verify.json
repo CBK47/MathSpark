@@ -1,0 +1,12 @@
+{
+  "m": 44,
+  "k": 10,
+  "sha256": "3a8c4f409f6ca22b1fc6101c01aac1f5e945f52cfee42986b4babec21e63fbd9",
+  "verified": true,
+  "threads": 10,
+  "wall_s": 14015.15967361303,
+  "sources": {
+    "forge/regular_induced.py": "fc70ce8d526a4aeb44b10e0f1191fd04ec0a469cfb84798918dc131fa8e5e56c",
+    "results/erdos82/regcheck.c": "7c79b31a7cb6b0a8cc8c7a0f1159dde47bbf0d5ba6c74225bcea2d885f0e146e"
+  }
+}
