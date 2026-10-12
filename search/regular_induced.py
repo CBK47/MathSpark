@@ -411,6 +411,7 @@ def search(params, budget_s, log):
         for i in np.flatnonzero(batch - last_imp > stall):   # stuck chain: fresh start
             adjs[i] = init_graph(n, params["init"], rng, start)
             costs[i] = best_costs[i] = count_with(adjs[i], n, 0, k, cap)
+            best_adjs[i] = adjs[i]
             last_imp[i] = batch
             restarts += 1
         now = time.time()
