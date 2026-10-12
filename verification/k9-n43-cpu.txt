@@ -1,0 +1,30 @@
+graph #1: m=43 edges=446
+  degree sequence: 26 17 23 14 10 31 19 15 10 31 28 11 26 10 9 32 13 10 11 29 28 19 23 29 28 28 19 26 33 30 25 24 22 14 18 6 24 22 16 16 27 20 20
+  threshold k=8 method=both threads=6 chunks=4096 chunk_size=2^31
+  integrity: visited=8796093022208 (2^43=8796093022208) per-size==binomial:yes mask-sum:ok chunk-end-errors=0 plane-errors=0 -> ok
+  subsets with |S|>=k tested: 8796053602344
+  [pop] regular induced subgraphs with |S|>=8: 3982  (largest size found: 8)
+  [bs ] regular induced subgraphs with |S|>=8: 3982  (largest size found: 8)
+  per-subset pop/bs disagreements: 0
+  histogram (size, degree): count  [pop | bs]
+    s= 8 d= 0 : 372 | 372
+    s= 8 d= 1 : 930 | 930
+    s= 8 d= 2 : 171 | 171
+    s= 8 d= 3 : 173 | 173
+    s= 8 d= 4 : 257 | 257
+    s= 8 d= 5 : 283 | 283
+    s= 8 d= 6 : 1473 | 1473
+    s= 8 d= 7 : 323 | 323
+  examples (re-verified naively):
+    S={1,3,6,7,8,10,14,17} induced degrees=[1,1,1,1,1,1,1,1]
+    S={1,3,6,7,10,13,14,17} induced degrees=[1,1,1,1,1,1,1,1]
+    S={3,4,6,8,11,13,17,18} induced degrees=[0,0,0,0,0,0,0,0]
+    S={3,4,8,11,13,14,17,18} induced degrees=[0,0,0,0,0,0,0,0]
+    S={4,8,11,13,14,16,17,18} induced degrees=[0,0,0,0,0,0,0,0]
+    S={4,6,8,11,13,16,17,18} induced degrees=[0,0,0,0,0,0,0,0]
+    S={1,3,6,7,8,10,14,18} induced degrees=[1,1,1,1,1,1,1,1]
+    S={1,3,6,7,10,13,14,18} induced degrees=[1,1,1,1,1,1,1,1]
+    S={4,6,11,13,16,17,18,21} induced degrees=[0,0,0,0,0,0,0,0]
+    S={4,11,13,14,16,17,18,21} induced degrees=[0,0,0,0,0,0,0,0]
+  wall time: 6803.808 s
+SUMMARY graphs=1 with_no_regular_ge_k=0 with_regular_ge_k=1 integrity_failures=0 graphs_with_method_mismatch=0
