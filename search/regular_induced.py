@@ -16,9 +16,12 @@ verify  Different algorithm: walks ALL 2^m vertex subsets in Gray-code order kee
         Runtime is ~2^m * const, so it is timed on a sample and refused (False + note on
         stderr) when it would exceed verify_cap_s on 20 cores.
 
-Graphs are int64 bitset rows (bit 63 unused): m <= 62.
+Graphs up to 62 vertices use compiled int64 rows; 63..128 use compiled two-uint64 rows.
+The Python big-int fallback remains a test/benchmark oracle. Wide candidates require separate independent verification.
 """
-import json, os, sys, time
+import json
+import sys
+import time
 from math import exp
 
 import numpy as np
@@ -53,7 +56,7 @@ def popcount(x):
 
 
 @njit(cache=True)
-def count_reg(adj, S, U, s, r, cap, stack, witness=None):
+def count_reg(adj, S, U, s, r, cap, stack, witness=None, count_bits=popcount):
     """# of r-regular induced subgraphs T on exactly s vertices with S <= T <= S|U (stops at
     cap). Fixing s as well as r makes the pruning self-complementary: each member of T has
     exactly r neighbours and exactly q = s-1-r non-neighbours in T, so sparse and dense
@@ -69,7 +72,7 @@ def count_reg(adj, S, U, s, r, cap, stack, witness=None):
         while True:
             changed = False
             SU = S | U
-            nS, nSU = popcount(S), popcount(SU)
+            nS, nSU = count_bits(S), count_bits(SU)
             if nS > s or nSU < s:
                 dead = True
                 break
@@ -81,9 +84,9 @@ def count_reg(adj, S, U, s, r, cap, stack, witness=None):
             while X:
                 b = X & -X
                 X ^= b
-                a = adj[popcount(b - 1)]
-                dS = popcount(a & S)
-                dSU = popcount(a & SU)
+                a = adj[count_bits(b - 1)]
+                dS = count_bits(a & S)
+                dSU = count_bits(a & SU)
                 # neighbours: dS <= r <= dSU; non-neighbours: nS-1-dS <= q <= nSU-1-dSU
                 if dS > r or dSU < r or nS - 1 - dS > q or nSU - 1 - dSU < q:
                     dead = True
@@ -116,8 +119,8 @@ def count_reg(adj, S, U, s, r, cap, stack, witness=None):
             while Y:
                 b = Y & -Y
                 Y ^= b
-                a = adj[popcount(b - 1)]
-                d1, d2 = popcount(a & S), popcount(a & SU)
+                a = adj[count_bits(b - 1)]
+                d1, d2 = count_bits(a & S), count_bits(a & SU)
                 if d1 > r or d2 < r or nS - d1 > q or nSU - 1 - d2 < q:
                     U &= ~b
                     changed = True
@@ -126,7 +129,7 @@ def count_reg(adj, S, U, s, r, cap, stack, witness=None):
         if dead:
             continue
         if U == 0:
-            if popcount(S) == s:                 # last pass checked dS == r for all of S
+            if count_bits(S) == s:               # last pass checked dS == r for all of S
                 if witness is not None:
                     witness[0] = S
                 total += 1
@@ -140,9 +143,9 @@ def count_reg(adj, S, U, s, r, cap, stack, witness=None):
         while X:
             b = X & -X
             X ^= b
-            a = adj[popcount(b - 1)]
+            a = adj[count_bits(b - 1)]
             for cand in (U & a, U & ~a):
-                c = popcount(cand)
+                c = count_bits(cand)
                 if 0 < c < bc:
                     best, bc = cand & -cand, c
         U ^= best
@@ -153,15 +156,15 @@ def count_reg(adj, S, U, s, r, cap, stack, witness=None):
 
 
 @njit(cache=True)
-def count_with(adj, n, S, k, cap):
+def count_with(adj, n, S, k, cap, counter=count_reg, dtype=np.int64):
     """Regular induced subgraphs on >= k vertices that contain the vertex set S."""
     full = (1 << n) - 1
-    stack = np.empty((n + 2, 2), np.int64)
+    stack = np.empty((n + 2, 2), dtype)
     total = 0
     for s in range(k, n + 1):
         for r in range(s):
             if (r * s) & 1 == 0:                 # handshake: r*s must be even
-                total += count_reg(adj, S, full & ~S, s, r, cap - total, stack)
+                total += counter(adj, S, full & ~S, s, r, cap - total, stack)
                 if total >= cap:
                     return total
     return total
@@ -185,8 +188,8 @@ def replace_vertex(adj, u, row):
             adj[v] |= 1 << u
 
 
-@njit(cache=True, parallel=True)
-def run_chains(adjs, costs, temps, rng, best_costs, best_adjs, n, k, cap, steps, vertex_prob=0.0):
+@njit(cache=True, inline="always")
+def _run_chains(adjs, costs, temps, rng, best_costs, best_adjs, n, k, cap, steps, vertex_prob=0.0, counter=count_with, replace=replace_vertex):
     for c in prange(adjs.shape[0]):
         adj = adjs[c]
         cost = costs[c]
@@ -200,23 +203,23 @@ def run_chains(adjs, costs, temps, rng, best_costs, best_adjs, n, k, cap, steps,
                     if v != u and rnd(rng, c) < 0.5:
                         row |= 1 << v
                 # Full recount avoids subtracting capped incident-subgraph counts.
-                cost = count_with(adj, n, 0, k, cap)
-                replace_vertex(adj, u, row)
-                delta = count_with(adj, n, 0, k, cap) - cost
+                cost = counter(adj, n, 0, k, cap)
+                replace(adj, u, row)
+                delta = counter(adj, n, 0, k, cap) - cost
             else:
                 v = int(rnd(rng, c) * (n - 1))
                 v += v >= u
                 S = (1 << u) | (1 << v)
-                before = count_with(adj, n, S, k, cap)
+                before = counter(adj, n, S, k, cap)
                 adj[u] ^= 1 << v
                 adj[v] ^= 1 << u
-                delta = count_with(adj, n, S, k, cap) - before
+                delta = counter(adj, n, S, k, cap) - before
             if delta <= 0 or rnd(rng, c) < np.exp(-delta / temps[c]):
                 cost += delta
                 if cost < best_costs[c]:
                     # ponytail: deltas are exact only while pair counts stay under cap;
                     # a claimed new best is re-counted exactly before it is stored.
-                    cost = count_with(adj, n, 0, k, cap)
+                    cost = counter(adj, n, 0, k, cap)
                     if cost < best_costs[c]:
                         best_costs[c] = cost
                         best_adjs[c, :] = adj
@@ -224,11 +227,31 @@ def run_chains(adjs, costs, temps, rng, best_costs, best_adjs, n, k, cap, steps,
                         break
             else:
                 if vertex_move:
-                    replace_vertex(adj, u, old_row)
+                    replace(adj, u, old_row)
                 else:
                     adj[u] ^= 1 << v
                     adj[v] ^= 1 << u
-        costs[c] = count_with(adj, n, 0, k, cap)   # resync the running cost every batch
+        costs[c] = counter(adj, n, 0, k, cap)   # resync the running cost every batch
+
+
+@njit(cache=True, parallel=True)
+def run_chains(adjs, costs, temps, rng, best_costs, best_adjs, n, k, cap, steps, vertex_prob=0.0):
+    _run_chains(adjs, costs, temps, rng, best_costs, best_adjs, n, k, cap, steps,
+                vertex_prob, count_with, replace_vertex)
+
+
+def _count_reg_big(adj, S, U, s, r, cap, stack):
+    return count_reg.py_func(adj, S, U, s, r, cap, stack, count_bits=int.bit_count)
+
+
+def count_with_big(adj, n, S, k, cap):
+    """Same propagation as the compiled counter, with arbitrary-width Python integers."""
+    return count_with.py_func(adj, n, S, k, cap, counter=_count_reg_big, dtype=object)
+
+
+def run_chains_big(*args):
+    # shortcut: serial Python fallback; use compiled multiword rows if profiling warrants it.
+    return _run_chains.py_func(*args, counter=count_with_big, replace=replace_vertex.py_func)
 
 
 # ----------------------------------------------------------------------------- verifier core
@@ -295,6 +318,9 @@ def brute_count(adj, n, k, L, t_lo, t_hi):
 # ----------------------------------------------------------------------------- search
 
 def rows_to_edges(adj):
+    if getattr(adj, "ndim", 1) == 2:
+        from .regular_wide import unpack
+        adj = unpack(adj)
     n = len(adj)
     return [[u, v] for u in range(n) for v in range(u + 1, n) if (int(adj[u]) >> v) & 1]
 
@@ -315,6 +341,9 @@ def lex_product(A, B):
 
 def encode(adj):
     """Shell-safe 'm:hex' of the upper triangle (row-major), for --set start=..."""
+    if getattr(adj, "ndim", 1) == 2:
+        from .regular_wide import unpack
+        adj = unpack(adj)
     n = len(adj)
     bits = "".join("1" if (int(adj[u]) >> v) & 1 else "0" for u in range(n) for v in range(u + 1, n))
     return f"{n}:{int('1' + bits, 2):x}"
@@ -329,7 +358,7 @@ def decode(code):
 
 
 def init_graph(n, mode, rng, start=""):
-    adj = np.zeros(n, np.int64)
+    adj = np.zeros(n, object if n > 62 else np.int64)
     E = set()
     if start:
         # Seed vertices keep their labels 0..m0-1.
@@ -358,7 +387,16 @@ def init_graph(n, mode, rng, start=""):
 def search(params, budget_s, log):
     t0 = time.time()                              # budget includes JIT warm-up and init
     k, n = int(params["k"]), int(params["m"])
-    assert 1 <= k <= n <= 62, "need 1 <= k <= m <= 62 (int64 bitsets)"
+    assert 1 <= k <= n <= 128, "need 1 <= k <= m <= 128"
+    if n > 62:
+        from . import regular_wide as wide
+        counter, evolve = wide.count_with, wide.run_chains
+        dtype, empty = np.uint64, (np.uint64(0), np.uint64(0))
+        initialise = lambda: wide.pack(init_graph(n, params["init"], rng, start))
+    else:
+        counter, evolve = count_with, run_chains
+        dtype, empty = np.int64, 0
+        initialise = lambda: init_graph(n, params["init"], rng, start)
     cap, stall = int(params["cap"]), int(params["stall"])
     vertex_prob = float(params.get("vertex_prob", 0))
     assert 0 <= vertex_prob <= 1, "vertex_prob must be in [0, 1]"
@@ -367,8 +405,8 @@ def search(params, budget_s, log):
     temps = np.geomspace(float(params["t_lo"]), float(params["t_hi"]), C) if C > 1 \
         else np.array([float(params["t_lo"])])
     start = str(params.get("start") or "")
-    adjs = np.array([init_graph(n, params["init"], rng, start) for _ in range(C)], np.int64)
-    costs = np.array([count_with(a, n, 0, k, cap) for a in adjs], np.int64)
+    adjs = np.array([initialise() for _ in range(C)], dtype)
+    costs = np.array([counter(a, n, empty, k, cap) for a in adjs], np.int64)
     best_costs, best_adjs = costs.copy(), adjs.copy()
     last_imp = np.zeros(C, np.int64)
     lrng = rng.integers(1, 2**62, C).astype(np.int64)
@@ -377,6 +415,9 @@ def search(params, budget_s, log):
     gbest, gadj = int(best_costs.min()), best_adjs[best_costs.argmin()].copy()
     # 'improved' value = # regular induced subgraphs on >= k vertices left (0 = witness)
     log({"event": "improved", "value": gbest, "certificate": None, "note": "initial best cost"})
+    if n > 62:
+        log({"event": "checkpoint", "cost": gbest, "edges": rows_to_edges(gadj),
+             "start_code": encode(gadj)})
     fixed = int(params.get("steps", 0))
     # start small: at m ~ 36-40 one step costs ~1 s per chain, so a big first batch overran
     # short budgets by 2-3x
@@ -386,7 +427,7 @@ def search(params, budget_s, log):
         if c0 + 1.5 * per * steps > deadline:
             break                                 # next batch would overrun the budget
         prev = best_costs.copy()
-        run_chains(adjs, costs, temps, lrng, best_costs, best_adjs, n, k, cap, steps, vertex_prob)
+        evolve(adjs, costs, temps, lrng, best_costs, best_adjs, n, k, cap, steps, vertex_prob)
         dt = time.time() - c0
         per = dt / steps                          # seconds per step, predicts the next batch
         iters += steps * C
@@ -401,6 +442,9 @@ def search(params, budget_s, log):
             gbest, gadj = int(best_costs[b]), best_adjs[b].copy()
             log({"event": "improved", "value": gbest,
                  "certificate": {"m": n, "k": k, "edges": rows_to_edges(gadj)} if gbest == 0 else None})
+            if n > 62:
+                log({"event": "checkpoint", "cost": gbest, "edges": rows_to_edges(gadj),
+                     "start_code": encode(gadj)})
         if gbest == 0:
             break
         for i in range(C - 1):                    # replica exchange between neighbouring temps
@@ -409,8 +453,8 @@ def search(params, budget_s, log):
                 adjs[[i, i + 1]] = adjs[[i + 1, i]]
                 costs[[i, i + 1]] = costs[[i + 1, i]]
         for i in np.flatnonzero(batch - last_imp > stall):   # stuck chain: fresh start
-            adjs[i] = init_graph(n, params["init"], rng, start)
-            costs[i] = best_costs[i] = count_with(adjs[i], n, 0, k, cap)
+            adjs[i] = initialise()
+            costs[i] = best_costs[i] = counter(adjs[i], n, empty, k, cap)
             best_adjs[i] = adjs[i]
             last_imp[i] = batch
             restarts += 1
@@ -424,6 +468,11 @@ def search(params, budget_s, log):
     el = time.time() - t0
     if gbest == 0:
         cert = {"m": n, "k": k, "edges": rows_to_edges(gadj)}
+        if n > 62:
+            log({"event": "candidate", "start_code": encode(gadj),
+                 "note": "Unverified wide-row candidate; no bound claimed."})
+            return {"status": "candidate", "value": n, "certificate": cert,
+                    "note": "Unverified wide-row candidate; requires independent verification."}
         log({"event": "verify_estimate", "core_s": round(verify_estimate(n, k), 1),
              "start_code": encode(gadj)})
         return {"status": "found", "value": n, "certificate": cert,
@@ -444,6 +493,8 @@ def _brute_setup(n):
 
 def verify_estimate(n, k):
     """Core-seconds for brute_count on n vertices, from timing one random-graph prefix chunk."""
+    if n > 62:
+        raise ValueError("wide-row exhaustive verifier unavailable")
     L, T = _brute_setup(n)
     g = np.random.default_rng(1)
     adj = np.zeros(n, np.int64)
@@ -462,17 +513,22 @@ def verify_estimate(n, k):
 def verify(certificate, params=None):
     try:
         n, k = certificate["m"], certificate["k"]
-        if type(n) is not int or type(k) is not int or not 1 <= k <= n <= 62:
+        if type(n) is not int or type(k) is not int or not 1 <= k <= n <= 128:
             return False
         if params and (params.get("m", n), params.get("k", k)) != (n, k):
             return False
-        adj = np.zeros(n, np.int64)
+        adj = np.zeros(n, object if n > 62 else np.int64)
         for u, v in certificate["edges"]:
             if type(u) is not int or type(v) is not int or not (0 <= u < n and 0 <= v < n) or u == v:
                 return False
             adj[u] |= 1 << v
             adj[v] |= 1 << u
     except (KeyError, TypeError, ValueError):
+        return False
+    if n > 62:
+        print(json.dumps({"event": "verify_estimate", "subsets": 2 ** n,
+                          "note": "wide-row exhaustive verifier unavailable; NOT verified"}),
+              file=sys.stderr, flush=True)
         return False
     est = verify_estimate(n, k)
     cap = float((params or {}).get("verify_cap_s", PARAMS["verify_cap_s"]))

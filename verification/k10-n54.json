@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "k": 10,
+  "n": 54,
+  "graph_sha256": "b18add9275f1eeae3530b9a25e4c8596b9a3c539ef919323e7e57441201a8c4d",
+  "certified_cap": 9,
+  "lower_bound": 55,
+  "method": "Independent exhaustive CPU degree-interval branch and bound plus flat common-degree CP-SAT; exact identity, integrity and positive controls independently replayed",
+  "GPU": false,
+  "flat_subset_traversal": false,
+  "external_validation_recorded": false,
+  "formal_proof_certificate": false,
+  "coverage": {
+    "property": "No regular induced subset of size at least 10",
+    "bnb": {
+      "complete_size_range": [
+        9,
+        54
+      ],
+      "forbidden_ge_k": 0,
+      "maximum_regular_order": 9,
+      "positive_size9_count": 180569
+    },
+    "cpsat": {
+      "selection_constraint": "sum(x) >= 10",
+      "regularity_constraint": "Every selected vertex has the same induced degree",
+      "verdict": "INFEASIBLE",
+      "complete": true
+    }
+  },
+  "controls": {
+    "literal_graph_to_edgefile_identity": "PASS",
+    "pinned_source_runtime_and_binary_hashes": 16,
+    "complete_raw_job_logs_checked": 15,
+    "bnb_size9_control": {
+      "vertices": [
+        0,
+        1,
+        4,
+        5,
+        30,
+        38,
+        43,
+        44,
+        47
+      ],
+      "degree": 8
+    },
+    "independent_cpsat_size9_control": {
+      "vertices": [
+        0,
+        2,
+        8,
+        11,
+        16,
+        19,
+        48,
+        51,
+        52
+      ],
+      "degree": 0
+    },
+    "toy_P4_exact_histogram": "PASS",
+    "toy_empty_graph_rejects_absence_claim": "PASS",
+    "calibration42_cpu_both_gpu_and_bnb_histograms": "PASS: 3095 regular size-eight subsets",
+    "calibration42_gpu_coverage_checksum_and_mask_sum": "PASS",
+    "accepted50_graph_cpu_agreement": "PASS"
+  },
+  "independent_review": {
+    "date": "2026-10-16",
+    "receipt_sha256": "67a7ef893237372939505904f22df060c98299fc612326f257497c4a6f020cd3",
+    "checker_sha256": "b03004c7998f978076c403297cefa17ebf8ab8da0c5c8fe5ed8a3ba02d9d01a8",
+    "scope": "Replayed saved complete computational evidence; no new solver run"
+  },
+  "scope": "Computational verification of this exact finite graph. No exact-value, worldwide-priority, external-validation or formal-certificate claim."
+}
