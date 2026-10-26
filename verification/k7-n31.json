@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "k": 7,
+  "n": 31,
+  "lower_bound": 32,
+  "graph_sha256": "e3849af7d21ad19a2f084ca61c06150814f569106181b8f4cc9bca8b36ac389f",
+  "certified_cap": 6,
+  "maximum_regular_order": 6,
+  "method": "Complete exhaustive CPU Gray-code traversal with independent popcount and bit-sliced regularity tests, plus separately implemented exhaustive degree-based branch and bound",
+  "GPU": false,
+  "flat_subset_traversal": true,
+  "external_validation_recorded": false,
+  "formal_proof_certificate": false,
+  "verification_date": "2026-10-16",
+  "verification_host": "Spark",
+  "coverage": {
+    "all_subset_masks": 2147483648,
+    "regularity_threshold_tested": 6,
+    "forbidden_threshold": 7,
+    "subsets_of_size_at_least6": 2147277280,
+    "subsets_of_size_at_least7": 2146540999,
+    "maximum_regular_order_pop": 6,
+    "maximum_regular_order_bitslice": 6,
+    "regular_subsets_size6_count_per_method": 2916,
+    "subset_method_mismatches": 0,
+    "integrity": "ok",
+    "total_count_source": "Derived from pinned MS35 source and successful integrity result; quiet output does not print the total separately."
+  },
+  "controls": {
+    "gray_positive_cases": [
+      "I7",
+      "K7",
+      "C8"
+    ],
+    "gray_expected_regular_ge7_counts": [
+      1,
+      1,
+      1
+    ],
+    "gray_expected_max_regular_sizes": [
+      7,
+      7,
+      8
+    ],
+    "gray_integrity_and_method_agreement": "PASS",
+    "independent_bnb_exhaustive_graph_threshold_cases_n1_to5": 5405,
+    "independent_bnb_seeded_random_cases_n6_to10": 40,
+    "independent_bnb_total_cases": 5445,
+    "independent_bnb_positive_cases": [
+      "I7",
+      "K7",
+      "C8 with no exact7 regular subset"
+    ],
+    "strict_parse_rejections": 7,
+    "literal_graph6_edges_equal_search_certificate": true,
+    "source_graph6_bytes": 80,
+    "decoded_edges": 225
+  },
+  "checker_sources": {
+    "gray_source_sha256": "7c79b31a7cb6b0a8cc8c7a0f1159dde47bbf0d5ba6c74225bcea2d885f0e146e",
+    "independent_degree_bnb_source_sha256": "c30a6f84e9c54008adedd3cfc4e2a2791a57a1a710cbc40d550b0ccc0ce6c8f2",
+    "harness_source_sha256": "d58bb96d0b1755c194df29d0f69a72f65d8a7d4bf72748e03577ddb34711148d"
+  },
+  "independent_review": {
+    "status": "PASS",
+    "receipt_sha256": "47e1e479b6fe23f18af6b59e05e1b8e752dcee291ef35194212fbaf5de1392bd",
+    "checker_sha256": "7c79b31a7cb6b0a8cc8c7a0f1159dde47bbf0d5ba6c74225bcea2d885f0e146e"
+  },
+  "source_reported_generation": {
+    "hostname": "laptop",
+    "method": "regular_induced_search_only",
+    "run_id": "20261016-014255-cf5f81",
+    "found_date": "2026-10-16",
+    "final_elapsed_seconds": 926.1,
+    "seed": 180002,
+    "seed_graph_encoding_sha256": "697fbad5fec253a57721e5ac8b5006e853e6c062848cf895f6c0e6d325d08a02"
+  },
+  "limitations": [
+    "Independent computational verification, not a proof-assistant certificate or external validation.",
+    "No claim of exact G(7), mathematical novelty, isomorphism novelty or worldwide priority."
+  ]
+}
