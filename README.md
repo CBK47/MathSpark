@@ -1,0 +1,50 @@
+# MathSpark: witness graphs for Erdős problem #82
+
+Erdős problem #82 (Erdős, Fajtlowicz and Staton) concerns G(k): the least m such that every graph on m vertices has an induced regular subgraph on at least k vertices. Dyson and McKay write this as N≥k ([arXiv:2604.08215](https://arxiv.org/abs/2604.08215)). A graph on m vertices with no induced regular subgraph on k or more vertices shows that G(k) ≥ m + 1.
+
+This repository holds such graphs for k = 7 to 10, found by Connor Bridgeland-Knowles in October 2026 with AI-assisted search code. It also includes the checkers used to verify them and a Lean 4 proof of four of the bounds.
+
+## Witnesses
+
+| k | File | Vertices | Bound | How it was checked | First committed |
+|---|---|---|---|---|---|
+| 7 | `witnesses/k7-n30.g6` | 30 | G(7) ≥ 31 | CPU, GPU | 10 Oct 2026 |
+| 7 | `witnesses/k7-n31.g6` | 31 | G(7) ≥ 32 | CPU, CP-SAT, Lean | 16 Oct 2026 |
+| 8 | `witnesses/k8-n36.g6` | 36 | G(8) ≥ 37 | CPU, GPU, Lean | 10 Oct 2026 |
+| 9 | `witnesses/k9-n40.g6` | 40 | G(9) ≥ 41 | CPU, GPU | 11 Oct 2026 |
+| 9 | `witnesses/k9-n42.g6` | 42 | G(9) ≥ 43 | CPU, Lean | 12 Oct 2026 |
+| 9 | `witnesses/k9-n43.g6` | 43 | G(9) ≥ 44 | CPU, GPU | 12 Oct 2026 |
+| 10 | `witnesses/k10-n42.g6` | 42 | G(10) ≥ 43 | CPU, GPU | 11 Oct 2026 |
+| 10 | `witnesses/k10-n44.g6` | 44 | G(10) ≥ 45 | CPU, Lean | 12 Oct 2026 |
+| 10 | `witnesses/k10-n54.g6` | 54 | G(10) ≥ 55 | Branch and bound, CP-SAT (tools not in this repository) | 13 Oct 2026 |
+
+Graphs are in [graph6](https://users.cecs.anu.edu.au/~bdm/data/formats.html) format. For each bound, the published value at the time was G(7) ≥ 30 (Dyson and McKay); they give no finite values for k ≥ 8. These are computer-checked lower bounds, not peer reviewed.
+
+- **CPU:** `checkers/cpu/regcheck.c` visits all 2^m vertex subsets and tests each with two independent regularity methods. The receipts in `verification/` were run at threshold k − 1, so they record the full histogram of regular subgraphs and show the largest has k − 1 vertices.
+- **GPU:** `checkers/gpu/` is a separate CUDA enumerator, cross-checked against the CPU checker on 79 graphs (see its README).
+- **Lean:** `lean/` proves G(7) ≥ 32, G(8) ≥ 37, G(9) ≥ 43 and G(10) ≥ 45 from these witnesses in the Lean kernel, using only Lean's standard axioms. See `lean/README.md`.
+- **k10-n54:** checked by an exhaustive branch-and-bound search and a CP-SAT model in the private research repository. `verification/k10-n54.json` records those runs. A 54-vertex graph is beyond the exhaustive checkers here.
+
+Reproduce a CPU check:
+
+```sh
+cc -O3 -pthread checkers/cpu/regcheck.c -o regcheck
+./regcheck -g witnesses/k7-n31.g6 -k 7 -M both
+```
+
+## Search
+
+`search/regular_induced.py` is the search that found the witnesses. It runs parallel tempering over graphs on m vertices: each move flips one vertex pair, and the cost is the number of induced regular subgraphs on at least k vertices. A flip of uv only affects subgraphs containing both u and v, so the change in cost is counted incrementally with a constraint-propagating search. It needs NumPy and Numba. To find larger graphs, a vertex was added to an earlier witness and the search restarted with all edges free to change.
+
+```python
+import regular_induced as r
+print(r.search(dict(r.PARAMS, k=5, m=12), 20, print))
+```
+
+## Credit
+
+- The problem is due to Erdős, Fajtlowicz and Staton. G(1) to G(4) are due to Fajtlowicz and collaborators.
+- Dyson and McKay ([arXiv:2604.08215](https://arxiv.org/abs/2604.08215)) give G(5) = 17, G(6) ≥ 21 and G(7) ≥ 30, and the N≥k notation used here.
+- Search, checker and proof code were written with Claude (Anthropic), Codex (OpenAI) and Gemini (Google) models, directed by Connor Bridgeland-Knowles.
+
+`PROVENANCE.md` explains how this repository was cut from a private one and how the dates were kept.

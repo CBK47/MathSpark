@@ -26,9 +26,7 @@
     ],
     "no_sorry_or_native_decide": true,
     "proof_date": "2026-12-06",
-    "proof_host": "laptop",
-    "repository": "MathSpark-Lean",
-    "commit": "607481b",
+    "repository": "this repository, lean/ folder",
     "review": "AI-assisted formalisation; no human review recorded"
   },
   "verification_date": "2026-10-16",
@@ -87,7 +85,6 @@
     "checker_sha256": "7c79b31a7cb6b0a8cc8c7a0f1159dde47bbf0d5ba6c74225bcea2d885f0e146e"
   },
   "source_reported_generation": {
-    "hostname": "laptop",
     "method": "regular_induced_search_only",
     "run_id": "20261016-014255-cf5f81",
     "found_date": "2026-10-16",
