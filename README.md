@@ -14,6 +14,7 @@ This repository holds such graphs for k = 7 to 10, found by Connor Bridgeland-Kn
 | 9 | `witnesses/k9-n40.g6` | 40 | G(9) ≥ 41 | CPU, GPU | 11 Oct 2026 |
 | 9 | `witnesses/k9-n42.g6` | 42 | G(9) ≥ 43 | CPU, Lean | 12 Oct 2026 |
 | 9 | `witnesses/k9-n43.g6` | 43 | G(9) ≥ 44 | CPU, GPU | 12 Oct 2026 |
+| 9 | `witnesses/k9-n50.g6` | 50 | G(9) ≥ 51 | GPU, branch and bound | 13 Oct 2026 (private repository) |
 | 10 | `witnesses/k10-n42.g6` | 42 | G(10) ≥ 43 | CPU, GPU | 11 Oct 2026 |
 | 10 | `witnesses/k10-n44.g6` | 44 | G(10) ≥ 45 | CPU, Lean | 12 Oct 2026 |
 | 10 | `witnesses/k10-n54.g6` | 54 | G(10) ≥ 55 | Branch and bound, CP-SAT (tools not in this repository) | 13 Oct 2026 |
@@ -23,6 +24,8 @@ Graphs are in [graph6](https://users.cecs.anu.edu.au/~bdm/data/formats.html) for
 - **CPU:** `checkers/cpu/regcheck.c` visits all 2^m vertex subsets and tests each with two independent regularity methods. The receipts in `verification/` were run at threshold k − 1, so they record the full histogram of regular subgraphs and show the largest has k − 1 vertices.
 - **GPU:** `checkers/gpu/` is a separate CUDA enumerator, cross-checked against the CPU checker on 79 graphs (see its README).
 - **Lean:** `lean/` proves G(7) ≥ 32, G(8) ≥ 37, G(9) ≥ 43 and G(10) ≥ 45 from these witnesses in the Lean kernel, using only Lean's standard axioms. See `lean/README.md`.
+- **Branch and bound:** `checkers/bnb/capbb.c` computes the exact largest induced regular subgraph for graphs up to 64 vertices. It reuses the pruning test of the Lean certificate generator (`lean/scripts/gencert.c`), so it is independent of the GPU checker but not of the Lean pipeline.
+- **k9-n50:** a complete GPU traversal (`verification/k9-n50-gpu.json`, about 4 hours) and `capbb` (`verification/k9-n50-bnb.txt`) both find the largest induced regular subgraph has 8 vertices. The exhaustive CPU checker was not run to completion on this graph.
 - **k10-n54:** checked by an exhaustive branch-and-bound search and a CP-SAT model in the private research repository. `verification/k10-n54.json` records those runs. A 54-vertex graph is beyond the exhaustive checkers here.
 
 Reproduce a CPU check:

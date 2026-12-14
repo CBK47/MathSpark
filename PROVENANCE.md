@@ -18,6 +18,9 @@ SHA-256 of each graph6 file, as committed:
 | `k10-n44.g6` | `3a8c4f409f6ca22b1fc6101c01aac1f5e945f52cfee42986b4babec21e63fbd9` | 12 Oct 2026 12:56 BST |
 | `k9-n43.g6` | `7947f41df3bf33112893af985af2bc710d77a390ce943c690f31bbefdc2e06f6` | 12 Oct 2026 13:01 BST |
 | `k10-n54.g6` | `b18add9275f1eeae3530b9a25e4c8596b9a3c539ef919323e7e57441201a8c4d` | 13 Oct 2026 08:28 BST |
+| `k9-n50.g6` | `82aa0a699bf73b652c9b5b53a36f5d04e73edadec909920a5c45c66984cf9686` | 13 Oct 2026 08:28 BST (private repository; added here 14 Dec 2026) |
 | `k7-n31.g6` | `e3849af7d21ad19a2f084ca61c06150814f569106181b8f4cc9bca8b36ac389f` | 16 Oct 2026 02:51 BST |
+
+`k9-n50.g6` and `checkers/bnb/capbb.c` were added after the cut as a normal commit, so their date in this repository is 14 December 2026. The graph's first commit in the private repository is the date shown above, in the same commit as `k10-n54.g6`.
 
 Git dates can be set by whoever makes a commit, so they are supporting evidence only. Most of these graphs were also shared with other researchers soon after they were found, which gives independent dates outside this repository.
