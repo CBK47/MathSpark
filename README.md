@@ -18,7 +18,7 @@ This repository holds such graphs for k = 7 to 10, found by Connor Bridgeland-Kn
 | 10 | `witnesses/k10-n44.g6` | 44 | G(10) ≥ 45 | CPU, Lean | 12 Oct 2026 |
 | 10 | `witnesses/k10-n54.g6` | 54 | G(10) ≥ 55 | Branch and bound, CP-SAT (tools not in this repository) | 13 Oct 2026 |
 
-Graphs are in [graph6](https://users.cecs.anu.edu.au/~bdm/data/formats.html) format. For each bound, the published value at the time was G(7) ≥ 30 (Dyson and McKay); they give no finite values for k ≥ 8. These are computer-checked lower bounds, not peer reviewed.
+Graphs are in [graph6](https://users.cecs.anu.edu.au/~bdm/data/formats.html) format. The best published bound for k = 7 is G(7) ≥ 30 (Dyson and McKay), and they give no finite bounds for k ≥ 8. These are computer-checked lower bounds, not peer reviewed. No claim is made that they are records or the first such bounds.
 
 - **CPU:** `checkers/cpu/regcheck.c` visits all 2^m vertex subsets and tests each with two independent regularity methods. The receipts in `verification/` were run at threshold k − 1, so they record the full histogram of regular subgraphs and show the largest has k − 1 vertices.
 - **GPU:** `checkers/gpu/` is a separate CUDA enumerator, cross-checked against the CPU checker on 79 graphs (see its README).
@@ -34,7 +34,9 @@ cc -O3 -pthread checkers/cpu/regcheck.c -o regcheck
 
 ## Search
 
-`search/regular_induced.py` is the search that found the witnesses. It runs parallel tempering over graphs on m vertices: each move flips one vertex pair, and the cost is the number of induced regular subgraphs on at least k vertices. A flip of uv only affects subgraphs containing both u and v, so the change in cost is counted incrementally with a constraint-propagating search. It needs NumPy and Numba. To find larger graphs, a vertex was added to an earlier witness and the search restarted with all edges free to change.
+`search/regular_induced.py` is the parallel-tempering search behind most of these witnesses (the file is its 16 October version; earlier versions are in the history). The 54-vertex graph came from an explicit-construction search that is not included. It runs parallel tempering over graphs on m vertices: each move flips one vertex pair, and the cost is the number of induced regular subgraphs on at least k vertices. A flip of uv only affects subgraphs containing both u and v, so the change in cost is counted incrementally with a constraint-propagating search. It needs NumPy and Numba. To find larger graphs, a vertex was added to an earlier witness and the search restarted with all edges free to change.
+
+Run from inside `search/`:
 
 ```python
 import regular_induced as r
