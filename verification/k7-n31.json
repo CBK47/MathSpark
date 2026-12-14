@@ -10,7 +10,27 @@
   "GPU": false,
   "flat_subset_traversal": true,
   "external_validation_recorded": false,
-  "formal_proof_certificate": false,
+  "formal_proof_certificate": true,
+  "formal_proof": {
+    "system": "Lean 4 (v4.37.0-rc2) with Mathlib, kernel evaluation only (decide +kernel)",
+    "theorems": [
+      "MathSpark.erdosProp_seven_le",
+      "MathSpark.erdosG_seven_ge",
+      "MathSpark.witness_noRegular"
+    ],
+    "statement": "Every m with the property that all graphs on m vertices have an induced regular subgraph on at least 7 vertices satisfies m >= 32",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "no_sorry_or_native_decide": true,
+    "proof_date": "2026-12-06",
+    "proof_host": "laptop",
+    "repository": "MathSpark-Lean",
+    "commit": "607481b",
+    "review": "AI-assisted formalisation; no human review recorded"
+  },
   "verification_date": "2026-10-16",
   "verification_host": "Spark",
   "coverage": {
@@ -76,7 +96,7 @@
     "seed_graph_encoding_sha256": "697fbad5fec253a57721e5ac8b5006e853e6c062848cf895f6c0e6d325d08a02"
   },
   "limitations": [
-    "Independent computational verification, not a proof-assistant certificate or external validation.",
+    "Independent computational verification plus a Lean 4 kernel-checked proof (6 Dec 2026); no external validation of the Lean proof recorded.",
     "No claim of exact G(7), mathematical novelty, isomorphism novelty or worldwide priority."
   ]
 }
