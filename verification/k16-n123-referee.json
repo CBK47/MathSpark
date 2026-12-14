@@ -1,0 +1,104 @@
+{
+ "k": 16,
+ "n": 123,
+ "edges": 3372,
+ "sha256_file": "b79fa13126f7aa06e63cb74a2f9d669ab43087698c82f85b3b91599b400d79e7",
+ "sha256_g6_no_newline": "4c0e65a84c37160270b4f82394937382cdf84e288fc77df2293247b3cf7d856b",
+ "root_type": "prime",
+ "root_parts": 7,
+ "profile_pairs": 81,
+ "r": 15,
+ "verdict": "CONFIRMED",
+ "lower_bound": 124,
+ "cap_attained": true,
+ "positive_controls": [
+  {
+   "degree": 0,
+   "vertices": [
+    44,
+    46,
+    48,
+    50,
+    72,
+    73,
+    74,
+    75,
+    76,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
+   ]
+  },
+  {
+   "degree": 2,
+   "vertices": [
+    40,
+    42,
+    44,
+    46,
+    72,
+    76,
+    78,
+    83,
+    89,
+    93,
+    94,
+    98,
+    101,
+    104,
+    110
+   ]
+  },
+  {
+   "degree": 12,
+   "vertices": [
+    24,
+    28,
+    32,
+    33,
+    52,
+    56,
+    58,
+    63,
+    69,
+    93,
+    103,
+    106,
+    107,
+    110,
+    121
+   ]
+  },
+  {
+   "degree": 14,
+   "vertices": [
+    24,
+    25,
+    28,
+    29,
+    54,
+    62,
+    67,
+    68,
+    71,
+    93,
+    98,
+    107,
+    110,
+    114,
+    119
+   ]
+  }
+ ],
+ "seconds": 3.8,
+ "stats": {
+  "prime_small": 2,
+  "prime_big": 1,
+  "composite": 2,
+  "crosschecked": 2,
+  "cpsat_solves": 92
+ }
+}

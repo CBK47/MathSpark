@@ -1,0 +1,597 @@
+{
+  "n": 72,
+  "graph_sha256": "178da1fbaacc152cbc78eee6636eb73520914d9094fe6f18545218aaaebd9553",
+  "maximum_regular_order": 10,
+  "method": "Exact composition construction reviewed by two independent race-team referees; accepted proof status recorded in the original scoreboard",
+  "GPU": false,
+  "flat_subset_traversal": false,
+  "construction_tree": {
+    "op": "substitute",
+    "template_edges": [
+      [
+        1,
+        2
+      ]
+    ],
+    "m": 3,
+    "children": [
+      {
+        "op": "leaf",
+        "name": "P",
+        "n": 4,
+        "cap": 2,
+        "profile": {
+          "1": [
+            0
+          ],
+          "2": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "op": "substitute",
+        "template_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "m": 4,
+        "children": [
+          {
+            "op": "substitute",
+            "template_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "m": 4,
+            "children": [
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            ],
+            "n": 16,
+            "cap": 4,
+            "profile": {
+              "1": [
+                0
+              ],
+              "2": [
+                0,
+                1
+              ],
+              "3": [
+                0,
+                2
+              ],
+              "4": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "op": "substitute",
+            "template_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "m": 4,
+            "children": [
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            ],
+            "n": 16,
+            "cap": 4,
+            "profile": {
+              "1": [
+                0
+              ],
+              "2": [
+                0,
+                1
+              ],
+              "3": [
+                0,
+                2
+              ],
+              "4": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "op": "substitute",
+            "template_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "m": 4,
+            "children": [
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            ],
+            "n": 16,
+            "cap": 4,
+            "profile": {
+              "1": [
+                0
+              ],
+              "2": [
+                0,
+                1
+              ],
+              "3": [
+                0,
+                2
+              ],
+              "4": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "op": "substitute",
+            "template_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "m": 4,
+            "children": [
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              {
+                "op": "leaf",
+                "name": "P",
+                "n": 4,
+                "cap": 2,
+                "profile": {
+                  "1": [
+                    0
+                  ],
+                  "2": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            ],
+            "n": 16,
+            "cap": 4,
+            "profile": {
+              "1": [
+                0
+              ],
+              "2": [
+                0,
+                1
+              ],
+              "3": [
+                0,
+                2
+              ],
+              "4": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        ],
+        "n": 64,
+        "cap": 10,
+        "profile": {
+          "1": [
+            0
+          ],
+          "2": [
+            0,
+            1
+          ],
+          "3": [
+            0,
+            2
+          ],
+          "4": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "5": [
+            0,
+            4
+          ],
+          "6": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "7": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "8": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "10": [
+            3,
+            6
+          ]
+        }
+      },
+      {
+        "op": "leaf",
+        "name": "P",
+        "n": 4,
+        "cap": 2,
+        "profile": {
+          "1": [
+            0
+          ],
+          "2": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    "n": 72,
+    "cap": 10,
+    "profile": {
+      "1": [
+        0
+      ],
+      "2": [
+        0,
+        1
+      ],
+      "3": [
+        0,
+        2
+      ],
+      "4": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "5": [
+        0,
+        4
+      ],
+      "6": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "7": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "8": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "9": [
+        0,
+        8
+      ],
+      "10": [
+        0,
+        1,
+        3,
+        6,
+        8,
+        9
+      ]
+    }
+  },
+  "construction_manifest_sha256": "80e390a31a5312a6023e9009289c344c4510fff6751d5ea742c2e3e6abdd51bf",
+  "composition_proof_sha256": "eff1fadb20cdbfa30579afb813f3998d895e5a6802f842f2057c868b84220019",
+  "proof_scope": "Regular sets combine using common degree D: each occupied child has internal degree D minus its selected neighbours in other blocks. Accepted leaf caps and complete child profiles underpin the construction.",
+  "status": "PASS",
+  "k": 11,
+  "lower_bound": 73,
+  "original_receipt_sha256": "a19e75b1dcb49e90902bdc58d51540b30877b307da1d376c42a5d5a915896490",
+  "graph_file": "graphs/race/k11-n72.g6",
+  "external_confirmation": false
+}

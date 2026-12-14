@@ -1,0 +1,24 @@
+{
+  "n": 78,
+  "graph_sha256": "733fa77d16f3e47f9b047e52501284a42040eb286ab5cf3c14df807b0c68f67b",
+  "maximum_regular_order": 11,
+  "method": "Exact marked-module profiles from graph edges and direct leaf enumeration, independently replayed with full Cartesian products",
+  "GPU": false,
+  "flat_subset_traversal": false,
+  "tables": 96,
+  "profiles": 2051,
+  "maximum_by_anchor_mask": {
+    "0": 11,
+    "1": 11,
+    "2": 11,
+    "3": 11
+  },
+  "exact_evidence_sha256": "3f2599f29cb77b6ece874458c5e6890f2fdf69e4e942cda1831659a998094a97",
+  "independent_replay_sha256": "631c9eb04bf77c64e56c1cc84ac4f04ff567d61e73dd3497fb7f8ea8e51d5248",
+  "status": "PASS",
+  "k": 12,
+  "lower_bound": 79,
+  "original_receipt_sha256": "1a5239165569fb8a3d989ecaf3c6abe3408ab297d50d26e6554b357f849018b2",
+  "graph_file": "graphs/catalogue/733fa77d16f3e47f.g6",
+  "external_confirmation": false
+}

@@ -20,7 +20,13 @@ SHA-256 of each graph6 file, as committed:
 | `k10-n54.g6` | `b18add9275f1eeae3530b9a25e4c8596b9a3c539ef919323e7e57441201a8c4d` | 13 Oct 2026 08:28 BST |
 | `k9-n50.g6` | `82aa0a699bf73b652c9b5b53a36f5d04e73edadec909920a5c45c66984cf9686` | 13 Oct 2026 08:28 BST (private repository; added here 14 Dec 2026) |
 | `k7-n31.g6` | `e3849af7d21ad19a2f084ca61c06150814f569106181b8f4cc9bca8b36ac389f` | 16 Oct 2026 02:51 BST |
+| `k11-n72.g6` | `178da1fbaacc152cbc78eee6636eb73520914d9094fe6f18545218aaaebd9553` | 12 Oct 2026 23:43 BST (private repository; added here 14 Dec 2026) |
+| `k14-n96.g6` | `57e421073f0e540d8b0e076baf9aacbd43ecab547834efe5d81d1ab0eb88b491` | 13 Oct 2026 08:28 BST (private repository; added here 14 Dec 2026) |
+| `k12-n78.g6` | `733fa77d16f3e47f9b047e52501284a42040eb286ab5cf3c14df807b0c68f67b` | 16 Oct 2026 01:52 BST (private repository; added here 14 Dec 2026) |
+| `k13-n90.g6` | `05bc87e159ecb9d0208618b384e6de4f5002364f444eda3775181845292a9a3f` | 17 Oct 2026 14:19 BST (private repository; added here 14 Dec 2026) |
+| `k15-n118.g6` | `ccf07c6c651c6f866eef16bb1f8c2a830c25b2deea04ae2e368930adcc9913ba` | 17 Oct 2026 14:19 BST (private repository; added here 14 Dec 2026) |
+| `k16-n123.g6` | `b79fa13126f7aa06e63cb74a2f9d669ab43087698c82f85b3b91599b400d79e7` | 17 Oct 2026 14:19 BST (private repository; added here 14 Dec 2026) |
 
-`k9-n50.g6` and `checkers/bnb/capbb.c` were added after the cut as a normal commit, so their date in this repository is 14 December 2026. The graph's first commit in the private repository is the date shown above, in the same commit as `k10-n54.g6`.
+`k9-n50.g6`, the k = 11 to 16 graphs and `checkers/bnb/capbb.c` were added after the cut as a normal commit, so their date in this repository is 14 December 2026. The graph's first commit in the private repository is the date shown above, in the same commit as `k10-n54.g6`. For `k12-n78.g6` the earliest private commit of this exact file is 16 October; the project's own records give 14 October as its discovery date.
 
 Git dates can be set by whoever makes a commit, so they are supporting evidence only. Most of these graphs were also shared with other researchers soon after they were found, which gives independent dates outside this repository.
