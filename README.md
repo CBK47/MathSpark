@@ -2,9 +2,9 @@
 
 Erdős problem #82 (Erdős, Fajtlowicz and Staton) concerns G(k): the least m such that every graph on m vertices has an induced regular subgraph on at least k vertices. Dyson and McKay write this as N≥k ([arXiv:2604.08215](https://arxiv.org/abs/2604.08215)). A graph on m vertices with no induced regular subgraph on k or more vertices shows that G(k) ≥ m + 1.
 
-This repository holds such graphs for k = 7 to 127, found by Connor Bridgeland-Knowles in October 2026 with AI-assisted search code. The repository also includes computational checkers, Lean 4 proofs for four individual graphs and general substitution results, including G(18) ≥ 159.
+This repository holds witnesses for k = 7 to 18 and 94 selected values of k from 19 to 127, found by Connor Bridgeland-Knowles in October 2026 with AI-assisted search code. The repository also includes computational checkers, Lean 4 proofs for four individual graphs and general substitution results, including G(18) ≥ 159.
 
-## Strongest witnesses in this repository
+## Largest witness files for k = 7 to 18
 
 Each row links to one [graph6](https://users.cecs.anu.edu.au/~bdm/data/formats.txt) file. The checks listed apply to that exact graph. Earlier graphs and their [verification records](data/verification/) remain available.
 
@@ -20,10 +20,12 @@ Each row links to one [graph6](https://users.cecs.anu.edu.au/~bdm/data/formats.t
 | 14 | [k14-n96.g6](data/witnesses/k14-n96.g6) | 96 | G(14) ≥ 97 | Exact module profiles | 13 Oct 2026 (private repository) |
 | 15 | [k15-n118.g6](data/witnesses/k15-n118.g6) | 118 | G(15) ≥ 119 | Exact module profiles | 17 Oct 2026 (private repository) |
 | 16 | [k16-n123.g6](data/witnesses/k16-n123.g6) | 123 | G(16) ≥ 124 | Exact module profiles | 17 Oct 2026 (private repository) |
-| 17 | [k17-n156.g6](data/witnesses/k17-n156.g6) | 156 | G(17) ≥ 157 | Exact module profiles (two programs); Lean proves the cap for an isomorphic graph | 17 Oct 2026 (private repository) |
-| 18 | [k18-n157.g6](data/witnesses/k18-n157.g6) | 157 | G(18) ≥ 158 | Exact module profiles (two programs) | 17 Oct 2026 (private repository) |
+| 17 | [k17-n156.g6](data/witnesses/k17-n156.g6) | 156 | G(17) ≥ 157 | [Exact module profiles](data/verification/k17-n156.json) | 17 Oct 2026 (private repository) |
+| 18 | [k18-n157.g6](data/witnesses/k18-n157.g6) | 157 | G(18) ≥ 158 | [Exact module profiles](data/verification/k18-n157.json) | 17 Oct 2026 (private repository) |
 
-Lean also proves G(18) ≥ 159 ([G18.lean](lean/MathSparkLean/G18.lean)) by adding two vertices to the k = 17 graph; that 158-vertex graph is not stored as a file. [data/witnesses/large/](data/witnesses/large/) has 94 constructed witnesses for k = 19 to 127, each confirmed by two programs and rebuildable from its construction tree. [data/README.md](data/README.md) describes every folder.
+[Lean proves G(18) ≥ 159](lean/MathSparkLean/G18.lean) by adding two vertices to a 156-vertex graph. Its isomorphism to the stored k = 17 witness was checked outside Lean. The table lists the largest stored graph6 file for each k.
+
+The [data guide](data/README.md) covers [six additional witnesses](data/witnesses/extra/) for k = 9 and 10 and [94 larger graphs](data/witnesses/large/index.csv) with [construction trees](data/constructions/). To rebuild all 94 and check their hashes, run `python3 data/constructions/build_tree.py --check`. This verifies the files against the constructions. The regularity checks are recorded separately in the index.
 
 ### Independently validated
 
@@ -44,7 +46,7 @@ Dyson and McKay give G(7) ≥ 30 in [Theorem 1.2 of their preprint](https://arxi
 - **Branch and bound** searches over possible subset sizes and degrees. [capbb](checkers/bnb/capbb.c) supports up to 64 vertices and shares its pruning test with the [Lean certificate generator](lean/scripts/gencert.c). The [54-vertex record](data/verification/k10-n54.json) comes from a separate implementation.
 - **CP-SAT** asks whether at least k vertices can be selected with a common induced degree. Only an infeasibility result rules this out. [The public checker](checkers/cpsat.py) also requires a positive control at k − 1. It passed for [31](data/verification/k7-n31-cpsat.json), [36](data/verification/k8-n36-cpsat.json) and [50](data/verification/k9-n50-cpsat.json) vertices. For 54 vertices the table uses the [original completed run](data/verification/k10-n54.json). A later single-worker replay reached its 150-second limit with no verdict.
 - **Lean** checks the 31- and 36-vertex graphs above. Its other two individual proofs use [42 vertices](data/witnesses/k9-n42.g6) for G(9) ≥ 43 and [44 vertices](data/witnesses/k10-n44.g6) for G(10) ≥ 45. The stronger 50- and 54-vertex bounds are computational.
-- **Exact module profiles** cover k = 11 to 16. [The checker](checkers/profiles.py) verifies the edges between blocks, computes feasible sizes and degrees within each block, then combines them at a common degree. It checks all four choices of the two exceptional vertices for k = 12. This avoids enumerating up to 2¹²³ subsets.
+- **Exact module profiles** cover k = 11 to 18. [The checker](checkers/profiles.py) verifies the edges between blocks, computes feasible sizes and degrees within each block, then combines them at a common degree. It checks all four choices of the two exceptional vertices for k = 12. This avoids enumerating up to 2¹⁵⁷ subsets.
 
 ### Reproduce the checks
 
@@ -64,7 +66,7 @@ python3 checkers/cpsat.py data/witnesses/k9-n50.g6 9
 python3 checkers/cpsat.py data/witnesses/k10-n54.g6 10 --seconds 1800
 ```
 
-For branch and bound and the six composite witnesses, install NetworkX and run
+For branch and bound and the eight composite witnesses, install NetworkX and run
 
 ```sh
 cc -O2 checkers/bnb/capbb.c -o capbb
@@ -73,7 +75,7 @@ python3 checkers/test_profiles.py
 python3 checkers/profiles.py
 ```
 
-For k = 11 to 16 the expected maximum regular orders are 10, 11, 12, 13, 14 and 15, respectively. The checker exits with an error on any mismatch. See [the Lean build instructions](lean/README.md#reproduce) for the four kernel-checked witness bounds.
+For k = 11 to 18 the expected maximum regular order is k − 1. The checker exits with an error on any mismatch. See [the Lean build instructions](lean/README.md#reproduce) for the four kernel-checked witness bounds.
 
 ## Search
 
@@ -88,7 +90,6 @@ print(r.search(dict(r.PARAMS, k=5, m=12), 20, print))
 
 ## More
 
-- `data/README.md`: what is in each data folder, including the extra k = 9 and 10 witnesses, the large witnesses and the construction blocks.
 - `METHOD.md`: how the search works and why it is fast.
 - `NEGATIVE-RESULTS.md`: what was tried and failed (extending 31-vertex graphs to 32, 37-vertex runs, small bases for a quadratic family), with the closest near-misses in `data/near-misses/`.
 - `lean/README.md`: the Lean proofs, including general substitution results and G(18) ≥ 159.
@@ -97,8 +98,9 @@ print(r.search(dict(r.PARAMS, k=5, m=12), 20, print))
 
 - The problem is due to Erdős, Fajtlowicz and Staton. G(1) to G(4) are due to Fajtlowicz and collaborators.
 - Dyson and McKay ([arXiv:2604.08215](https://arxiv.org/abs/2604.08215)) give G(5) = 17, G(6) ≥ 21 and G(7) ≥ 30, and the N≥k notation used here.
-- Some constructions use graphs from Dyson and McKay's published data ([users.cecs.anu.edu.au/~bdm/data](https://users.cecs.anu.edu.au/~bdm/data/)) as building blocks. The k = 14 and k = 16 witnesses each contain two copies of a 20-vertex graph from their set of graphs with no induced regular subgraph on 6 or more vertices. [data/constructions/README.md](data/constructions/README.md) lists every block and where it came from.
-- Search, checker and proof code were written with Claude (Anthropic), Codex (OpenAI) and Gemini (Google) models, directed by Connor Bridgeland-Knowles.
+- Some constructions use graphs from Dyson and McKay's published data ([users.cecs.anu.edu.au/~bdm/data](https://users.cecs.anu.edu.au/~bdm/data/)) as building blocks. The k = 14 and k = 16 witnesses each contain two copies of a 20-vertex graph from their set of graphs with no induced regular subgraph on 6 or more vertices. `data/constructions/README.md` lists every block and where it came from.
+- Connor Bridgeland-Knowles directed the search and development of the checkers and Lean proofs with Claude (Anthropic), Codex (OpenAI) and Gemini (Google).
+- [Codex](https://github.com/codex) contributed the public [CP-SAT checker](checkers/cpsat.py), the [module profile checker](checkers/profiles.py) and [regression tests](checkers/test_profiles.py).
 
 `PROVENANCE.md` explains how this repository was cut from a private one and how the dates were kept.
 

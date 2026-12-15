@@ -1,4 +1,4 @@
-"""Recompute the largest regular induced order of the six composite witnesses.
+"""Recompute the largest regular induced order of the eight composite witnesses.
 
 Run from the repo root with NetworkX installed and capbb built as in README.md.
 Block sizes describe the vertex labelling only. We check the partition against
@@ -21,6 +21,8 @@ BLOCKS = {
     14: [16, 4, 20, 16, 20, 16, 4],
     15: [16, 16, 16, 4, 4, 31, 31],
     16: [4, 16, 16, 16, 20, 20, 31],
+    17: [16, 16, 31, 31, 31, 31],
+    18: [16, 1, 16, 31, 31, 31, 31],
 }
 
 
