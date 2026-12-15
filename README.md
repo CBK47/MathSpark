@@ -60,3 +60,7 @@ print(r.search(dict(r.PARAMS, k=5, m=12), 20, print))
 - Search, checker and proof code were written with Claude (Anthropic), Codex (OpenAI) and Gemini (Google) models, directed by Connor Bridgeland-Knowles.
 
 `PROVENANCE.md` explains how this repository was cut from a private one and how the dates were kept.
+
+## Licence
+
+Code (`checkers/`, `search/`, `lean/`) is under the MIT licence in `LICENSE`. The witness graphs and receipts (`witnesses/`, `verification/`) are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): please credit Connor Bridgeland-Knowles if you use them.
