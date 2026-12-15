@@ -35,7 +35,7 @@ theorem witness_compl_noRegular (S : Finset (Fin 31)) (hS : 7 ≤ S.card) : ¬ I
 ^??A_a?H?G`EGEAH@Cicg@EkGdac@wGV[CZZ\oxqc~e@Cl~GAr~DV|ztlZ~j|]|zu{N]|r{l~wew|ZW
 ```
 
-This is the original 31-vertex witness. It was found by MathSpark's parallel-tempering search (a run of about 15 minutes, starting from the 30-vertex witness g7-30v-035). It is byte-identical to `../witnesses/k7-n31.g6` (SHA-256 `e3849af7d21ad19a…`).
+This is the original 31-vertex witness. It was found by MathSpark's parallel-tempering search (a run of about 15 minutes, starting from the 30-vertex witness g7-30v-035). It is byte-identical to `../data/witnesses/k7-n31.g6` (SHA-256 `e3849af7d21ad19a…`).
 
 The theorem is about the Lean literal `adjPacked` in `MathSparkLean/Witness.lean`, not about the graph6 string itself. `scripts/gen_witness.py` builds that literal from `witness.g6` using networkx's graph6 decoder. That decoder is separate from the C parser used for the independent check, and the two produce identical adjacency rows.
 
@@ -80,7 +80,7 @@ python3 scripts/gen_witness.py witness.g6 > MathSparkLean/Witness.lean
 lake env lean --run scripts/GenDegrees.lean
 ```
 
-Independent check outside Lean (6 Dec 2026): a plain C program walked all 2^31 subsets in Gray-code order, kept every vertex's in-set degree up to date, and found no regular induced subgraph on 7 or more vertices (about 25 s per graph). The same program counts K10 correctly (176 subsets) and finds regular sets in random graphs. A separate C branch-and-bound search gives the same node count as the Lean checker run through `#eval`: 424,003 nodes for d ≤ 30, plus 51 for d = 31, giving the 424,054 nodes the kernel checks. The graph was also checked exhaustively on 16 October 2026 (`../verification/k7-n31.json`).
+Independent check outside Lean (6 Dec 2026): a plain C program walked all 2^31 subsets in Gray-code order, kept every vertex's in-set degree up to date, and found no regular induced subgraph on 7 or more vertices (about 25 s per graph). The same program counts K10 correctly (176 subsets) and finds regular sets in random graphs. A separate C branch-and-bound search gives the same node count as the Lean checker run through `#eval`: 424,003 nodes for d ≤ 30, plus 51 for d = 31, giving the 424,054 nodes the kernel checks. The graph was also checked exhaustively on 16 October 2026 (`../data/verification/k7-n31.json`).
 
 ## Credit
 

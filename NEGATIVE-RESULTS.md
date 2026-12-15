@@ -7,7 +7,7 @@ Negative results, so nobody repeats them by accident. None of these is a proof t
 | When | What was tried | Result |
 |---|---|---|
 | 17 Oct 2026 | About 186,000 31-vertex classes, plus 2,909 more found outside that set and 47 others, each tested for a one-vertex extension (every neighbourhood of the new vertex, solved with CaDiCaL) | All unsatisfiable |
-| 14 Dec 2026 | Exact one-vertex extension of `witnesses/k7-n31.g6`: 26,069 forbidden patterns from every subset of size ≥ 6, solved with CaDiCaL (`checkers/extend/`) | Unsatisfiable |
+| 14 Dec 2026 | Exact one-vertex extension of `data/witnesses/k7-n31.g6`: 26,069 forbidden patterns from every subset of size ≥ 6, solved with CaDiCaL (`checkers/extend/`) | Unsatisfiable |
 | 14 Dec 2026 | Parallel tempering at m = 32 with every edge free, starting from the best 32-vertex near-miss and from `k7-n31` plus a random vertex (45 min each) | No witness; best costs 17 and 38 |
 | 14 to 15 Dec 2026 | Five 8-hour tempering runs at m = 32 (three random starts, two from the near-miss) | No witness |
 
@@ -27,5 +27,5 @@ These are the best graphs found that are **not** witnesses. They may still be us
 
 | File | Vertices | Target | Bad regular subgraphs (search's count) | Largest regular induced subgraph (`capbb`) |
 |---|---|---|---|---|
-| `near-misses/k7-n32-cost17.g6` | 32 | none on ≥ 7 | 17 | 8 vertices |
-| `near-misses/k8-n37-cost92.g6` | 37 | none on ≥ 8 | 92 | 10 vertices |
+| `data/near-misses/k7-n32-cost17.g6` | 32 | none on ≥ 7 | 17 | 8 vertices |
+| `data/near-misses/k8-n37-cost92.g6` | 37 | none on ≥ 8 | 92 | 10 vertices |

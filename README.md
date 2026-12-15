@@ -6,20 +6,20 @@ This repository holds such graphs for k = 7 to 16, found by Connor Bridgeland-Kn
 
 ## Strongest witnesses in this repository
 
-Each row links to one [graph6](https://users.cecs.anu.edu.au/~bdm/data/formats.txt) file. The checks listed apply to that exact graph. Earlier graphs and their [verification records](verification/) remain available.
+Each row links to one [graph6](https://users.cecs.anu.edu.au/~bdm/data/formats.txt) file. The checks listed apply to that exact graph. Earlier graphs and their [verification records](data/verification/) remain available.
 
 | k | File | Vertices | Bound | Completed checks | First committed |
 |---|---|---|---|---|---|
-| 7 | [k7-n31.g6](witnesses/k7-n31.g6) | 31 | G(7) ≥ 32 | CPU, GPU, branch and bound, CP-SAT, Lean | 16 Oct 2026 |
-| 8 | [k8-n36.g6](witnesses/k8-n36.g6) | 36 | G(8) ≥ 37 | CPU, GPU, branch and bound, CP-SAT, Lean | 10 Oct 2026 |
-| 9 | [k9-n50.g6](witnesses/k9-n50.g6) | 50 | G(9) ≥ 51 | GPU, branch and bound, CP-SAT | 13 Oct 2026 (private repository) |
-| 10 | [k10-n54.g6](witnesses/k10-n54.g6) | 54 | G(10) ≥ 55 | Branch and bound, CP-SAT | 13 Oct 2026 |
-| 11 | [k11-n72.g6](witnesses/k11-n72.g6) | 72 | G(11) ≥ 73 | Exact module profiles | 12 Oct 2026 (private repository) |
-| 12 | [k12-n78.g6](witnesses/k12-n78.g6) | 78 | G(12) ≥ 79 | Exact module profiles | 16 Oct 2026 (private repository) |
-| 13 | [k13-n90.g6](witnesses/k13-n90.g6) | 90 | G(13) ≥ 91 | Exact module profiles | 17 Oct 2026 (private repository) |
-| 14 | [k14-n96.g6](witnesses/k14-n96.g6) | 96 | G(14) ≥ 97 | Exact module profiles | 13 Oct 2026 (private repository) |
-| 15 | [k15-n118.g6](witnesses/k15-n118.g6) | 118 | G(15) ≥ 119 | Exact module profiles | 17 Oct 2026 (private repository) |
-| 16 | [k16-n123.g6](witnesses/k16-n123.g6) | 123 | G(16) ≥ 124 | Exact module profiles | 17 Oct 2026 (private repository) |
+| 7 | [k7-n31.g6](data/witnesses/k7-n31.g6) | 31 | G(7) ≥ 32 | CPU, GPU, branch and bound, CP-SAT, Lean | 16 Oct 2026 |
+| 8 | [k8-n36.g6](data/witnesses/k8-n36.g6) | 36 | G(8) ≥ 37 | CPU, GPU, branch and bound, CP-SAT, Lean | 10 Oct 2026 |
+| 9 | [k9-n50.g6](data/witnesses/k9-n50.g6) | 50 | G(9) ≥ 51 | GPU, branch and bound, CP-SAT | 13 Oct 2026 (private repository) |
+| 10 | [k10-n54.g6](data/witnesses/k10-n54.g6) | 54 | G(10) ≥ 55 | Branch and bound, CP-SAT | 13 Oct 2026 |
+| 11 | [k11-n72.g6](data/witnesses/k11-n72.g6) | 72 | G(11) ≥ 73 | Exact module profiles | 12 Oct 2026 (private repository) |
+| 12 | [k12-n78.g6](data/witnesses/k12-n78.g6) | 78 | G(12) ≥ 79 | Exact module profiles | 16 Oct 2026 (private repository) |
+| 13 | [k13-n90.g6](data/witnesses/k13-n90.g6) | 90 | G(13) ≥ 91 | Exact module profiles | 17 Oct 2026 (private repository) |
+| 14 | [k14-n96.g6](data/witnesses/k14-n96.g6) | 96 | G(14) ≥ 97 | Exact module profiles | 13 Oct 2026 (private repository) |
+| 15 | [k15-n118.g6](data/witnesses/k15-n118.g6) | 118 | G(15) ≥ 119 | Exact module profiles | 17 Oct 2026 (private repository) |
+| 16 | [k16-n123.g6](data/witnesses/k16-n123.g6) | 123 | G(16) ≥ 124 | Exact module profiles | 17 Oct 2026 (private repository) |
 
 ### Independently validated
 
@@ -27,19 +27,19 @@ External confirmation recorded for each of these exact graphs in October 2026.
 
 | Graph | Edges | Confirmed lower bound |
 |---|---|---|
-| [30 vertices](witnesses/k7-n30.g6) | 227 | G(7) ≥ 31 |
-| [36 vertices](witnesses/k8-n36.g6) | 316 | G(8) ≥ 37 |
+| [30 vertices](data/witnesses/k7-n30.g6) | 227 | G(7) ≥ 31 |
+| [36 vertices](data/witnesses/k8-n36.g6) | 316 | G(8) ≥ 37 |
 
-The [31-vertex graph](witnesses/k7-n31.g6) (225 edges) is a separate witness. Its [Lean proof](lean/) establishes G(7) ≥ 32. The external confirmation above applies only to the two linked files.
+The [31-vertex graph](data/witnesses/k7-n31.g6) (225 edges) is a separate witness. Its [Lean proof](lean/) establishes G(7) ≥ 32. The external confirmation above applies only to the two linked files.
 
 Dyson and McKay give G(7) ≥ 30 in [Theorem 1.2 of their preprint](https://arxiv.org/html/2604.08215v3). External confirmation concerns individual graphs. References to referees in the verification records describe internal AI-assisted checks. This project has not been peer reviewed and makes no claim of priority or optimality.
 
 ### What the checks cover
 
 - **CPU** and **GPU** denote complete subset traversals. The [CPU checker](checkers/cpu/regcheck.c) tests regularity two ways. The [CUDA checker](checkers/gpu/) uses a different traversal. Both can run at k − 1 to count the largest regular sets while ruling out all larger ones.
-- **Branch and bound** searches over possible subset sizes and degrees. [capbb](checkers/bnb/capbb.c) supports up to 64 vertices and shares its pruning test with the [Lean certificate generator](lean/scripts/gencert.c). The [54-vertex record](verification/k10-n54.json) comes from a separate implementation.
-- **CP-SAT** asks whether at least k vertices can be selected with a common induced degree. Only an infeasibility result rules this out. [The public checker](checkers/cpsat.py) also requires a positive control at k − 1. It passed for [31](verification/k7-n31-cpsat.json), [36](verification/k8-n36-cpsat.json) and [50](verification/k9-n50-cpsat.json) vertices. For 54 vertices the table uses the [original completed run](verification/k10-n54.json). A later single-worker replay reached its 150-second limit with no verdict.
-- **Lean** checks the 31- and 36-vertex graphs above. Its other two individual proofs use [42 vertices](witnesses/k9-n42.g6) for G(9) ≥ 43 and [44 vertices](witnesses/k10-n44.g6) for G(10) ≥ 45. The stronger 50- and 54-vertex bounds are computational.
+- **Branch and bound** searches over possible subset sizes and degrees. [capbb](checkers/bnb/capbb.c) supports up to 64 vertices and shares its pruning test with the [Lean certificate generator](lean/scripts/gencert.c). The [54-vertex record](data/verification/k10-n54.json) comes from a separate implementation.
+- **CP-SAT** asks whether at least k vertices can be selected with a common induced degree. Only an infeasibility result rules this out. [The public checker](checkers/cpsat.py) also requires a positive control at k − 1. It passed for [31](data/verification/k7-n31-cpsat.json), [36](data/verification/k8-n36-cpsat.json) and [50](data/verification/k9-n50-cpsat.json) vertices. For 54 vertices the table uses the [original completed run](data/verification/k10-n54.json). A later single-worker replay reached its 150-second limit with no verdict.
+- **Lean** checks the 31- and 36-vertex graphs above. Its other two individual proofs use [42 vertices](data/witnesses/k9-n42.g6) for G(9) ≥ 43 and [44 vertices](data/witnesses/k10-n44.g6) for G(10) ≥ 45. The stronger 50- and 54-vertex bounds are computational.
 - **Exact module profiles** cover k = 11 to 16. [The checker](checkers/profiles.py) verifies the edges between blocks, computes feasible sizes and degrees within each block, then combines them at a common degree. It checks all four choices of the two exceptional vertices for k = 12. This avoids enumerating up to 2¹²³ subsets.
 
 ### Reproduce the checks
@@ -48,23 +48,23 @@ Run these commands from the repository root. The CPU example tests the threshold
 
 ```sh
 cc -O3 -pthread checkers/cpu/regcheck.c -o regcheck
-./regcheck -g witnesses/k7-n31.g6 -k 7 -M both
+./regcheck -g data/witnesses/k7-n31.g6 -k 7 -M both
 ```
 
 For CP-SAT, install NetworkX and OR-Tools (tested with 9.15.6755), then run
 
 ```sh
-python3 checkers/cpsat.py witnesses/k7-n31.g6 7
-python3 checkers/cpsat.py witnesses/k8-n36.g6 8
-python3 checkers/cpsat.py witnesses/k9-n50.g6 9
-python3 checkers/cpsat.py witnesses/k10-n54.g6 10 --seconds 1800
+python3 checkers/cpsat.py data/witnesses/k7-n31.g6 7
+python3 checkers/cpsat.py data/witnesses/k8-n36.g6 8
+python3 checkers/cpsat.py data/witnesses/k9-n50.g6 9
+python3 checkers/cpsat.py data/witnesses/k10-n54.g6 10 --seconds 1800
 ```
 
 For branch and bound and the six composite witnesses, install NetworkX and run
 
 ```sh
 cc -O2 checkers/bnb/capbb.c -o capbb
-./capbb < witnesses/k8-n36.g6
+./capbb < data/witnesses/k8-n36.g6
 python3 checkers/test_profiles.py
 python3 checkers/profiles.py
 ```
@@ -85,7 +85,7 @@ print(r.search(dict(r.PARAMS, k=5, m=12), 20, print))
 ## More
 
 - `METHOD.md`: how the search works and why it is fast.
-- `NEGATIVE-RESULTS.md`: what was tried and failed (extending 31-vertex graphs to 32, 37-vertex runs, small bases for a quadratic family), with the closest near-misses in `near-misses/`.
+- `NEGATIVE-RESULTS.md`: what was tried and failed (extending 31-vertex graphs to 32, 37-vertex runs, small bases for a quadratic family), with the closest near-misses in `data/near-misses/`.
 - `lean/README.md`: the Lean proofs, including general substitution results and G(18) ≥ 159.
 
 ## Credit
@@ -98,4 +98,4 @@ print(r.search(dict(r.PARAMS, k=5, m=12), 20, print))
 
 ## Licence
 
-Code (`checkers/`, `search/`, `lean/`) is under the MIT licence in `LICENSE`. The witness graphs and receipts (`witnesses/`, `verification/`) are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): please credit Connor Bridgeland-Knowles if you use them.
+Code (`checkers/`, `search/`, `lean/`) is under the MIT licence in `LICENSE`. Everything in `data/` (witness graphs, receipts, near-misses and construction blocks) is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): please credit Connor Bridgeland-Knowles if you use them.
