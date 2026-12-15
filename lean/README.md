@@ -129,6 +129,18 @@ A clique or an independent set is a regular induced subgraph, so Ramsey's theore
 
 Small values, not formalised: G(1) = 1, G(2) = 2, G(3) = 5 and G(4) = 7 are due to Fajtlowicz et al. (as cited in arXiv:2604.08215v3). A scratch exhaustive search agreed; it is not included here.
 
+### Composition and infinite families (`Compose.lean`, `Substitution.lean`, `Folklore.lean`, `Families*.lean`, `Mixed.lean`, `P4*.lean`, `Mult/`, `G18.lean`)
+
+These are general results about building larger witnesses from smaller ones. The method is Dyson and McKay's (arXiv:2604.08215v3, Lemma 4.1); the files make it machine-checked and reusable. All of it is standard or folklore, and no novelty is claimed.
+
+- **Substitution** (`Substitution.lean`, `Compose.lean`): `capLE_subst` bounds the largest induced regular subgraph of a graph built by substituting graphs into the vertices of another (a modular decomposition), from the (size, degree) profiles of the parts. `isRegularInduced_lex_iff` and `lex_numbers` are the lexicographic-product special case.
+- **Multipliers** (`Compose.lean`, `Families.lean`, `FamiliesH8.lean`, `Mult/`): if cap(H[K]) ≤ ρ·cap(K) for every K, iterating H gives a family of bounds. Proved instances: `erdosG_bull_pow` (G(3^t + 1) ≥ 5^t + 1, from the bull), `erdosG_H8_pow` (G(4^t + 1) ≥ 8^t + 1, from an 8-vertex graph), and `erdosG_mixed` (G(3^a·4^b + 1) ≥ 5^a·8^b + 1). `scripts/genmult.py` writes the certificate for a new multiplier graph; a false ρ makes the build fail.
+- **P4 tower** (`P4Tower.lean`, `P4Cert.lean`): `erdosG_P4_tower` for iterated substitution into P4, and `erdosG_twentythree_ge_P4`: G(23) ≥ 257.
+- **Folklore** (`Folklore.lean`): cap(Gᶜ) = cap(G); a graph with cap ≤ c has no clique or independent set of size c + 1; and `cor_B`: if H has cap ≤ c, clique number ≤ a and independence number ≤ b, then adding dominating and isolated vertices gives G(c + 1) ≥ |H| + (c − a) + (c − b) + 1.
+- **G(18) ≥ 159** (`G18.lean`): a 156-vertex graph built by substitution from P4 and the 31-vertex witness, with `cor_B` on top. This is larger than the k = 16 table entry and is proved entirely in Lean.
+
+These files are not in the default build target. Build them with `lake build MathSparkLean.FamiliesAxioms MathSparkLean.G18 MathSparkLean.P4Cert MathSparkLean.Mixed`. `FamiliesAxioms.lean` imports these modules and prints the axioms each theorem uses (`lake env lean MathSparkLean/FamiliesAxioms.lean`).
+
 ## What else could be formalised
 
 | Item | Effort | Note |

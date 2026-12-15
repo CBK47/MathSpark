@@ -2,7 +2,7 @@
 
 Erdős problem #82 (Erdős, Fajtlowicz and Staton) concerns G(k): the least m such that every graph on m vertices has an induced regular subgraph on at least k vertices. Dyson and McKay write this as N≥k ([arXiv:2604.08215](https://arxiv.org/abs/2604.08215)). A graph on m vertices with no induced regular subgraph on k or more vertices shows that G(k) ≥ m + 1.
 
-This repository holds such graphs for k = 7 to 16, found by Connor Bridgeland-Knowles in October 2026 with AI-assisted search code. It also includes the checkers used to verify them and a Lean 4 proof of four of the bounds.
+This repository holds such graphs for k = 7 to 16, found by Connor Bridgeland-Knowles in October 2026 with AI-assisted search code. It also includes the checkers used to verify them and Lean 4 proofs of four of the bounds and of general substitution results, including G(18) ≥ 159.
 
 ## Witnesses
 
@@ -52,6 +52,12 @@ Run from inside `search/`:
 import regular_induced as r
 print(r.search(dict(r.PARAMS, k=5, m=12), 20, print))
 ```
+
+## More
+
+- `METHOD.md`: how the search works and why it is fast.
+- `NEGATIVE-RESULTS.md`: what was tried and failed (extending 31-vertex graphs to 32, 37-vertex runs, small bases for a quadratic family), with the closest near-misses in `near-misses/`.
+- `lean/README.md`: the Lean proofs, including general substitution results and G(18) ≥ 159.
 
 ## Credit
 
