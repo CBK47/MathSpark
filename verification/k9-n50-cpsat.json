@@ -1,0 +1,25 @@
+{
+  "graph_sha256": "82aa0a699bf73b652c9b5b53a36f5d04e73edadec909920a5c45c66984cf9686",
+  "n": 50,
+  "ortools": "9.15.6755",
+  "control": {
+    "threshold": 8,
+    "status": "OPTIMAL",
+    "vertices": [
+      5,
+      6,
+      10,
+      11,
+      33,
+      34,
+      45,
+      46
+    ],
+    "degree": 7
+  },
+  "test": {
+    "threshold": 9,
+    "status": "INFEASIBLE"
+  },
+  "passed": true
+}

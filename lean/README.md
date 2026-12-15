@@ -41,7 +41,7 @@ The theorem is about the Lean literal `adjPacked` in `MathSparkLean/Witness.lean
 
 ## Trust level
 
-**Kernel-checked.** Every evaluation is done with `decide +kernel`. Nothing uses `native_decide`, `Lean.ofReduceBool` or `implemented_by` in a proof. The `implemented_by` twins in `Checker.lean` only make `#eval` and the generator script work, and the kernel never sees them. To confirm:
+**Kernel-checked.** The search and certificate evaluations use `decide +kernel`. Small auxiliary goals also use ordinary `decide`. The `implemented_by` definitions in `Checker.lean` support compiled evaluation and the generator. Kernel proofs use the logical definitions. Check the theorem dependencies after building from the `lean/` directory.
 
 ```bash
 lake env lean scripts/Axioms.lean
@@ -51,7 +51,7 @@ This should list only `propext`, `Classical.choice` and `Quot.sound` for each th
 
 `scripts/Axioms.lean` also covers the generic bounds and the theory results.
 
-The trusted base is the Lean 4 kernel (v4.37.0-rc2), Mathlib's definitions of `SimpleGraph`, `Finset` and `ℕ∞`, and the four definitions above.
+The proofs rely on the Lean 4 kernel (v4.37.0-rc2) and its standard axioms. To check the interpretation, read the three definitions above, the Mathlib types they use and the packed adjacency literals. Graph6 decoding happens outside Lean.
 
 ## How the proof works
 
@@ -61,14 +61,17 @@ The trusted base is the Lean 4 kernel (v4.37.0-rc2), Mathlib's definitions of `S
 
 ## Reproduce
 
+From the repository root, with [Elan](https://github.com/leanprover/elan) installed, run
+
 ```bash
-# toolchain (no admin rights needed)
-curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-cd MathSpark-Lean
-lake exe cache get        # Mathlib build cache
-lake build                # G(7) alone: 3 min 49 s wall; everything: about 2 hours wall, 14 CPU-hours (M5 MacBook Pro, 10 cores, 32 GB)
+cd lean
+lake exe cache get
+lake build MathSparkLean.Main  # standalone G(7) proof
+lake build                     # all four witness bounds and general theory
 lake env lean scripts/Axioms.lean
 ```
+
+With the Mathlib cache available, the standalone proof took 3 min 49 s on an M5 MacBook Pro (10 cores, 32 GB). The full default build took about two hours. The [composition and family proofs](#composition-and-infinite-families) have a separate build target.
 
 To regenerate the inputs (optional; both outputs are included; the first script needs Python with networkx):
 
@@ -97,22 +100,22 @@ theorem erdosG_ten_ge   : (45 : ℕ∞) ≤ erdosG 10
 theorem erdosG_seven_ge' : (32 : ℕ∞) ≤ erdosG 7   -- same graph as above, rechecked generically
 ```
 
-`MathSparkLean/Gen/` works for any graph on n ≤ 64 vertices and any k (certificates store each branch vertex in 6 bits, so 64 is a limit of the Lean replay as well as the generator):
+The generic witness pipeline accepts graph6 graphs on 1 to 64 vertices and requires k > 0. Each certificate stores the branch vertex in six bits. The C generator uses [the shared graph6 decoder](../checkers/graph6.h).
 
 - `Gen/Checker.lean`: for a fixed size s and degree d, a branch-and-bound search over `inc ⊆ S ⊆ avail`. It prunes when some included vertex cannot still get exactly d neighbours and s − 1 − d non-neighbours inside S.
 - `Gen/Soundness.lean` and `Gen/Final.lean`: if the search passes for every k ≤ s ≤ n and d < s, the graph has no induced regular subgraph on k or more vertices, so `ErdosProp k m → n + 1 ≤ m`.
-- `scripts/gencert.c` chooses the branching vertices and writes them into each leaf theorem as a certificate (6 bits per branch). The kernel replays the certificate with `decide +kernel`. Soundness does not depend on the certificate: a bad one only makes the build fail.
-- `scripts/gen_all.sh` regenerates everything from `witnesses/*.g6`.
+- `scripts/gencert.c` chooses the branching vertices and writes them into each leaf theorem as a certificate. The kernel replays the certificate with `decide +kernel`. Every passing replay proves safety, irrespective of the branch choices.
+- From `lean/`, run `scripts/gen_all.sh` to regenerate the four generic proofs with Python, NetworkX and a C compiler. To regenerate just the 31-vertex proof, run `ONLY=g7_n31:7 scripts/gen_all.sh 6000 4`.
 
 Witnesses (graph6), all found by MathSpark's search in October 2026: the 36-vertex graph by 10 October and the 42- and 44-vertex graphs by 12 October (first-commit dates are in `../PROVENANCE.md`). Each was also checked exhaustively outside Lean at the time. No claim is made that these are records or first published bounds; arXiv:2604.08215v3 gives no bounds for k = 8, 9 or 10.
 
-| Bound | File | Graph6 |
-|---|---|---|
-| G(8) ≥ 37 | `witnesses/g8_n36.g6` (36 vertices, 316 edges) | `cBxpWGTdBmkRDBD]eRB||DE??QOgOfSqri[~GEdcgzj_EH?~F^[\]}R|PAHPH~~}YdCY|uuRzSyZznx?ucunv[B~r?EcaPoPurZX@nJKnc` |
-| G(9) ≥ 43 | `witnesses/g9_n42.g6` (42 vertices, 439 edges) | `ieal?G@PcHw?jU_UsOF}}sE??WP?Cfapmu|R{]ChKuB^uR^H~t\xe}z@uBMXKvj}Vmu^zvYpv}hsrevZqT]~lQBnWgQCadDKSf^H_aGHyKtDvXyw~UfXJk_pSMguOGwRiNA@r~^z}QcoVj\Aw` |
-| G(10) ≥ 45 | `witnesses/g10_n44.g6` (44 vertices, 466 edges) | `kSBTD?@^TGgBKFgS_oV]vWA_?WPCcfe{zc|zWAao{jjuaQlBAczJMu~dBOKdl|zmXyr]DcZ^|\n{fnt|eFUk]ST~|?E_a_d@kl~Jc?IL??WFg@|G|ueWEwCqUEW]?G_rme?~EyZVzveU~zuzj|{reZcXSUwWLVG` |
+| Bound | Graph6 file | Vertices | Edges |
+|---|---|---:|---:|
+| G(8) ≥ 37 | [g8_n36.g6](witnesses/g8_n36.g6) | 36 | 316 |
+| G(9) ≥ 43 | [g9_n42.g6](witnesses/g9_n42.g6) | 42 | 439 |
+| G(10) ≥ 45 | [g10_n44.g6](witnesses/g10_n44.g6) | 44 | 466 |
 
-Search sizes: about 2.6 million nodes for G(8), 10.6 million for G(9) and 22 million for G(10), split into 1,329, 4,276 and 8,080 leaf theorems of at most 6,000 nodes each. Building the G(8), G(9) and G(10) proofs took 1 h 49 min wall time and about 14 CPU-hours on the M5 MacBook Pro (10 cores, 32 GB; about 2 GB per Lean process when sampled). `lake build` builds everything; with a warm cache, only changed files rebuild.
+Search sizes: about 2.6 million nodes for G(8), 10.6 million for G(9) and 22 million for G(10), split into 1,329, 4,276 and 8,080 leaf theorems of at most 6,000 nodes each. Building the G(8), G(9) and G(10) proofs took 1 h 49 min wall time and about 14 CPU-hours on the M5 MacBook Pro (10 cores, 32 GB; about 2 GB per Lean process when sampled). The default build includes all four generic witness proofs.
 
 ### Theory (`MathSparkLean/Theory.lean`)
 
@@ -129,7 +132,7 @@ A clique or an independent set is a regular induced subgraph, so Ramsey's theore
 
 Small values, not formalised: G(1) = 1, G(2) = 2, G(3) = 5 and G(4) = 7 are due to Fajtlowicz et al. (as cited in arXiv:2604.08215v3). A scratch exhaustive search agreed; it is not included here.
 
-### Composition and infinite families (`Compose.lean`, `Substitution.lean`, `Folklore.lean`, `Families*.lean`, `Mixed.lean`, `P4*.lean`, `Mult/`, `G18.lean`)
+### Composition and infinite families
 
 These are general results about building larger witnesses from smaller ones. The method is Dyson and McKay's (arXiv:2604.08215v3, Lemma 4.1); the files make it machine-checked and reusable. All of it is standard or folklore, and no novelty is claimed.
 
@@ -137,9 +140,9 @@ These are general results about building larger witnesses from smaller ones. The
 - **Multipliers** (`Compose.lean`, `Families.lean`, `FamiliesH8.lean`, `Mult/`): if cap(H[K]) ≤ ρ·cap(K) for every K, iterating H gives a family of bounds. Proved instances: `erdosG_bull_pow` (G(3^t + 1) ≥ 5^t + 1, from the bull), `erdosG_H8_pow` (G(4^t + 1) ≥ 8^t + 1, from an 8-vertex graph), and `erdosG_mixed` (G(3^a·4^b + 1) ≥ 5^a·8^b + 1). `scripts/genmult.py` writes the certificate for a new multiplier graph; a false ρ makes the build fail.
 - **P4 tower** (`P4Tower.lean`, `P4Cert.lean`): `erdosG_P4_tower` for iterated substitution into P4, and `erdosG_twentythree_ge_P4`: G(23) ≥ 257.
 - **Folklore** (`Folklore.lean`): cap(Gᶜ) = cap(G); a graph with cap ≤ c has no clique or independent set of size c + 1; and `cor_B`: if H has cap ≤ c, clique number ≤ a and independence number ≤ b, then adding dominating and isolated vertices gives G(c + 1) ≥ |H| + (c − a) + (c − b) + 1.
-- **G(18) ≥ 159** (`G18.lean`): a 156-vertex graph built by substitution from P4 and the 31-vertex witness, with `cor_B` on top. This is larger than the k = 16 table entry and is proved entirely in Lean.
+- **G(18) ≥ 159** (`G18.lean`): substitution using P4 and the 31-vertex witness gives a 156-vertex graph. Applying `cor_B` adds two vertices, giving the 158-vertex witness.
 
-These files are not in the default build target. Build them with `lake build MathSparkLean.FamiliesAxioms MathSparkLean.G18 MathSparkLean.P4Cert MathSparkLean.Mixed`. `FamiliesAxioms.lean` imports these modules and prints the axioms each theorem uses (`lake env lean MathSparkLean/FamiliesAxioms.lean`).
+From `lean/`, run `lake build MathSparkLean.FamiliesAxioms` to build these additional results. Run `lake env lean MathSparkLean/FamiliesAxioms.lean` to list the axioms of the selected theorems, including G(18) ≥ 159 and G(23) ≥ 257.
 
 ## What else could be formalised
 

@@ -7,7 +7,7 @@ is `(A >>> (n * v)) % 2 ^ n`. Vertex sets are bitmasks.
 
 `certSearch` explores sets `S` with `inc ⊆ S ⊆ avail`, `|S| = s`, looking for an induced
 `d`-regular subgraph: every included `v` needs exactly `d` neighbours and `s - 1 - d`
-non-neighbours in `S`, each bounded below via `avail` and above via `inc`. The branching
+non-neighbours in `S`, each bounded below via `inc` and above via `avail`. The branching
 vertices are not computed here: they are read from a certificate `cert` (6 bits per branching
 node, preorder), produced outside Lean by `scripts/gencert.c`. Soundness (`Soundness.lean`)
 holds for any certificate; a bad one only makes the check fail.

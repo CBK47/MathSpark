@@ -6,28 +6,19 @@
  *
  *   capbb [-l LO] < graphs.g6      prints: n cap d mask(hex)   (cap search stops at LO)
  *   capbb -e N S D < graphs.g6     only decide whether an S-set with degree D exists (N unused)
+ *   capbb -p < graph.g6            list all feasible nonempty (size, degree) pairs
  * ponytail: no symmetry breaking; fine to n ~ 60 for our graphs, add orbit pruning if it is not.
  */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
+#include "../graph6.h"
 #define PC __builtin_popcountll
 static int n, S, D;
 static uint64_t adj[64], ALL, found;
 static long long nodes;
 
-static int parse(const char *s) {
-  memset(adj, 0, sizeof adj);
-  n = s[0] - 63; if (n < 1 || n > 64) return 0;
-  int b = 6, c = 0; const char *p = s + 1;
-  for (int j = 1; j < n; j++) for (int i = 0; i < j; i++) {
-    if (b == 6) { c = *p++ - 63; b = 0; }
-    if ((c >> (5 - b++)) & 1) { adj[i] |= 1ull << j; adj[j] |= 1ull << i; }
-  }
-  ALL = n == 64 ? ~0ull : (1ull << n) - 1;
-  return 1;
-}
 static inline uint64_t comp(int v) { return ALL & ~adj[v] & ~(1ull << v); }
 static int ok(uint64_t inc, uint64_t avail) {
   if (PC(inc) > S || PC(avail) < S) return 0;
@@ -67,16 +58,27 @@ static int rec(uint64_t inc, uint64_t avail) {
 static int exists(int s, int d) { S = s; D = d; return rec(0, ALL); }
 
 int main(int argc, char **argv) {
-  int lo = 1, es = -1, ed = -1;
+  int lo = 1, es = -1, ed = -1, profile = 0;
   for (int i = 1; i < argc; i++) {
-    if (!strcmp(argv[i], "-l")) lo = atoi(argv[++i]);
-    else if (!strcmp(argv[i], "-e")) { i++; es = atoi(argv[++i]); ed = atoi(argv[++i]); }
+    if (!strcmp(argv[i], "-p")) profile = 1;
+    else if (!strcmp(argv[i], "-l") && i + 1 < argc) lo = atoi(argv[++i]);
+    else if (!strcmp(argv[i], "-e") && i + 3 < argc) { i++; es = atoi(argv[++i]); ed = atoi(argv[++i]); }
+    else { fprintf(stderr, "usage: capbb [-p | -l LO | -e N S D]\n"); return 1; }
   }
   static char line[8192];
   while (fgets(line, sizeof line, stdin)) {
     line[strcspn(line, "\r\n")] = 0;
-    if (!line[0] || !parse(line)) continue;
+    if (!line[0]) continue;
+    n = read_graph6(line, adj);
+    if (!n) { fprintf(stderr, "expected a graph6 graph on 1 to 64 vertices\n"); return 1; }
+    ALL = n == 64 ? UINT64_MAX : (1ull << n) - 1;
     nodes = 0;
+    if (profile) {
+      for (int s = 1; s <= n; s++)
+        for (int d = 0; d < s; d++)
+          if (exists(s, d)) printf("%d %d\n", s, d);
+      continue;
+    }
     if (es >= 0) { int r = exists(es, ed); printf("%d %d %d %s %llx nodes=%lld\n", n, es, ed, r ? "YES" : "NO", r ? (unsigned long long)found : 0ull, nodes); fflush(stdout); continue; }
     int cap = 0, cd = -1; uint64_t cm = 0;
     for (int s = n; s >= lo && !cap; s--)

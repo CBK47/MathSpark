@@ -6,6 +6,7 @@ import MathSparkLean.Substitution
 import MathSparkLean.P4Cert
 import MathSparkLean.Mult.Bull
 import MathSparkLean.Mult.H8
+import MathSparkLean.G18
 
 /-! Root file for the composition families: imports the new modules and prints their axioms. -/
 
@@ -29,3 +30,4 @@ open MathSpark
 #print axioms CapLE.profLE_even
 #print axioms capLE_p4Pow_four
 #print axioms erdosG_twentythree_ge_P4
+#print axioms erdosG_eighteen_ge

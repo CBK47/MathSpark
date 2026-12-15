@@ -2,3 +2,5 @@ __pycache__/
 .lake/
 *.nbc
 *.nbi
+/capbb
+/regcheck

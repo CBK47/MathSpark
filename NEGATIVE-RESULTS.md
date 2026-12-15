@@ -6,7 +6,6 @@ Negative results, so nobody repeats them by accident. None of these is a proof t
 
 | When | What was tried | Result |
 |---|---|---|
-| 16 Oct 2026 | Paul Dyson: 5,575 31-vertex graphs grown from `witnesses/k7-n31.g6` (two rounds of 31 → 30 → 31), tested for extension to 32 vertices (method not stated) | None extends |
 | 17 Oct 2026 | About 186,000 31-vertex classes, plus 2,909 more found outside that set and 47 others, each tested for a one-vertex extension (every neighbourhood of the new vertex, solved with CaDiCaL) | All unsatisfiable |
 | 14 Dec 2026 | Exact one-vertex extension of `witnesses/k7-n31.g6`: 26,069 forbidden patterns from every subset of size ≥ 6, solved with CaDiCaL (`checkers/extend/`) | Unsatisfiable |
 | 14 Dec 2026 | Parallel tempering at m = 32 with every edge free, starting from the best 32-vertex near-miss and from `k7-n31` plus a random vertex (45 min each) | No witness; best costs 17 and 38 |
@@ -20,7 +19,7 @@ Five 8-hour tempering runs at m = 37 from random starts found no witness. Those 
 
 ## Small bases for an explicit quadratic family
 
-The aim was a graph H on few vertices with cap(H[H]) clearly below cap(P4[P4]) = 22, as a start for a c·k² construction. A linear-programming screen ranked all 954 graphs on 16 vertices with cap 4 from McKay's G(5) data. The exact cap of H[H] was then computed for the 35 best-ranked: every one gave 22, the same as P4[P4]. None beat the P4 tower.
+The aim was to find a 16-vertex graph H whose lexicographic square H[H] improves on the P4 tower, as a start for a c·k² construction. The reference graph H = P4[P4] has cap 4. Its square is the fourth lexicographic power of P4, with 256 vertices and cap 22. A linear-programming screen ranked all 954 graphs on 16 vertices with cap 4 from McKay's G(5) data. The exact cap of H[H] was 22 for each of the 35 highest-ranked graphs.
 
 ## Near-misses
 

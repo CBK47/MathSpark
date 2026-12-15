@@ -16,8 +16,8 @@ verify  Different algorithm: walks ALL 2^m vertex subsets in Gray-code order kee
         Runtime is ~2^m * const, so it is timed on a sample and refused (False + note on
         stderr) when it would exceed verify_cap_s on 20 cores.
 
-Graphs up to 62 vertices use compiled int64 rows; 63..128 use compiled two-uint64 rows.
-The Python big-int fallback remains a test/benchmark oracle. Wide candidates require separate independent verification.
+Graphs up to 62 vertices use compiled int64 rows. Orders 63 to 128 use slower
+Python integers and require separate independent verification.
 """
 import json
 import sys
@@ -317,10 +317,15 @@ def brute_count(adj, n, k, L, t_lo, t_hi):
 
 # ----------------------------------------------------------------------------- search
 
-def rows_to_edges(adj):
+def integer_rows(adj):
+    """Accept ordinary rows or pairs of low and high 64-bit words."""
     if getattr(adj, "ndim", 1) == 2:
-        from .regular_wide import unpack
-        adj = unpack(adj)
+        return [int(low) | (int(high) << 64) for low, high in adj]
+    return adj
+
+
+def rows_to_edges(adj):
+    adj = integer_rows(adj)
     n = len(adj)
     return [[u, v] for u in range(n) for v in range(u + 1, n) if (int(adj[u]) >> v) & 1]
 
@@ -341,9 +346,7 @@ def lex_product(A, B):
 
 def encode(adj):
     """Shell-safe 'm:hex' of the upper triangle (row-major), for --set start=..."""
-    if getattr(adj, "ndim", 1) == 2:
-        from .regular_wide import unpack
-        adj = unpack(adj)
+    adj = integer_rows(adj)
     n = len(adj)
     bits = "".join("1" if (int(adj[u]) >> v) & 1 else "0" for u in range(n) for v in range(u + 1, n))
     return f"{n}:{int('1' + bits, 2):x}"
@@ -389,14 +392,11 @@ def search(params, budget_s, log):
     k, n = int(params["k"]), int(params["m"])
     assert 1 <= k <= n <= 128, "need 1 <= k <= m <= 128"
     if n > 62:
-        from . import regular_wide as wide
-        counter, evolve = wide.count_with, wide.run_chains
-        dtype, empty = np.uint64, (np.uint64(0), np.uint64(0))
-        initialise = lambda: wide.pack(init_graph(n, params["init"], rng, start))
+        counter, evolve = count_with_big, run_chains_big
+        dtype = object
     else:
         counter, evolve = count_with, run_chains
-        dtype, empty = np.int64, 0
-        initialise = lambda: init_graph(n, params["init"], rng, start)
+        dtype = np.int64
     cap, stall = int(params["cap"]), int(params["stall"])
     vertex_prob = float(params.get("vertex_prob", 0))
     assert 0 <= vertex_prob <= 1, "vertex_prob must be in [0, 1]"
@@ -405,8 +405,12 @@ def search(params, budget_s, log):
     temps = np.geomspace(float(params["t_lo"]), float(params["t_hi"]), C) if C > 1 \
         else np.array([float(params["t_lo"])])
     start = str(params.get("start") or "")
+
+    def initialise():
+        return init_graph(n, params["init"], rng, start)
+
     adjs = np.array([initialise() for _ in range(C)], dtype)
-    costs = np.array([counter(a, n, empty, k, cap) for a in adjs], np.int64)
+    costs = np.array([counter(a, n, 0, k, cap) for a in adjs], np.int64)
     best_costs, best_adjs = costs.copy(), adjs.copy()
     last_imp = np.zeros(C, np.int64)
     lrng = rng.integers(1, 2**62, C).astype(np.int64)
@@ -454,7 +458,7 @@ def search(params, budget_s, log):
                 costs[[i, i + 1]] = costs[[i + 1, i]]
         for i in np.flatnonzero(batch - last_imp > stall):   # stuck chain: fresh start
             adjs[i] = initialise()
-            costs[i] = best_costs[i] = counter(adjs[i], n, empty, k, cap)
+            costs[i] = best_costs[i] = counter(adjs[i], n, 0, k, cap)
             best_adjs[i] = adjs[i]
             last_imp[i] = batch
             restarts += 1

@@ -4,10 +4,10 @@ import MathSparkLean.Families
 # The `P4` tower for every `t` (honest weak bound)
 
 `P4` is not mixing-free, so no single multiplier gives its true growth (caps 2, 4, 10, 22,
-52, 119 for `t = 1..6`, computed by exact profile composition, not proved here). What the
-Int(c) relaxation does give, for every `K`, is `cap(P4[K]) ≤ 3 cap(K) - 1`
-(LEXPOWER-reasoning.md, section 3: the LP maximum at `ρ = 3` is `-1`). Starting from the proved
-`cap(P4^[2]) ≤ 4`, this yields `cap(P4^[t+2]) ≤ b t` with `b 0 = 4`, `b (t+1) = 3 b t - 1`,
+52, 119 for `t = 1..6`, computed by exact profile composition, not proved here). For a graph K with
+cap at most c and c ≥ 2, the theorem below gives `cap(P4[K]) ≤ 3c - 2`.
+Starting from `cap(P4^[2]) ≤ 4`, this yields `cap(P4^[t+2]) ≤ b t`
+with `b 0 = 4` and `b (t+1) = 3 b t - 2`,
 so `G(b t + 1) ≥ 4^(t+2) + 1` for every `t`. The exponent is only `log 4 / log 3 ≈ 1.26`,
 below the bull; matching the computed caps needs a profile invariant, not a cap.
 -/

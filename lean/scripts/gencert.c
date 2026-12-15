@@ -15,6 +15,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
+#include "../../checkers/graph6.h"
 
 #define PC __builtin_popcountll
 static int n, K, S, D, LEAFMAX, NF;
@@ -23,13 +24,6 @@ static const char *NAME;
 static FILE **leaf; static long long *leafLoad; static FILE *tree;
 static long long thm = 0, nleaf = 0, nint = 0;
 
-static void parse(const char *s) {
-  n = s[0] - 63; int b = 6, c = 0; const char *p = s + 1;
-  for (int j = 1; j < n; j++) for (int i = 0; i < j; i++) {
-    if (b == 6) { c = *p++ - 63; b = 0; }
-    if ((c >> (5 - b++)) & 1) { adj[i] |= 1ull << j; adj[j] |= 1ull << i; }
-  }
-}
 static uint64_t comp(int v) { return ALL & ~adj[v] & ~(1ull << v); }
 
 /* Must agree exactly with `ok` in Checker.lean. */
@@ -114,7 +108,12 @@ static long long emit(uint64_t inc, uint64_t avail) {
 }
 int main(int argc, char **argv) {
   if (argc != 7) { fprintf(stderr, "usage: gencert NAME K GRAPH6 LEAFMAX NFILES OUTDIR\n"); return 1; }
-  NAME = argv[1]; K = atoi(argv[2]); parse(argv[3]); LEAFMAX = atoi(argv[4]); NF = atoi(argv[5]);
+  NAME = argv[1]; K = atoi(argv[2]); LEAFMAX = atoi(argv[4]); NF = atoi(argv[5]);
+  n = read_graph6(argv[3], adj);
+  if (!n || K < 1 || LEAFMAX < 1 || NF < 1) {
+    fprintf(stderr, "expected graph6 on 1 to 64 vertices and positive K, LEAFMAX and NFILES\n");
+    return 1;
+  }
   const char *dir = argv[6]; char path[1024];
   ALL = (n == 64) ? ~0ull : ((1ull << n) - 1);
   cb = calloc(LEAFMAX + 16, 1);

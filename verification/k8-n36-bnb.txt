@@ -1,0 +1,3 @@
+capbb (checkers/bnb/capbb.c, exact branch and bound) on witnesses/k8-n36.g6, 15 Dec 2026
+output: n cap degree mask nodes
+36 7 0 51087 nodes=2571339
