@@ -1,0 +1,193 @@
+{
+ "k": 30,
+ "n": 376,
+ "cap": 29,
+ "sha256": "5dc7094fade092f0f74fd7bbab93e614224d11a465a8df9a7efde25af61f6b23",
+ "tree": {
+  "T": [
+   116,
+   48,
+   57,
+   36,
+   7,
+   15,
+   1
+  ],
+  "kids": [
+   {
+    "P": [
+     {
+      "L": "bc13539d15689"
+     },
+     {
+      "S": [
+       {
+        "L": "bc13539d15689"
+       },
+       {
+        "T": [
+         10,
+         5,
+         2,
+         1
+        ],
+        "kids": [
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         }
+        ]
+       },
+       {
+        "L": "a25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "L": "B36"
+   },
+   {
+    "P": [
+     {
+      "L": "bc13539d15689"
+     },
+     {
+      "S": [
+       {
+        "T": [
+         10,
+         5,
+         2,
+         1
+        ],
+        "kids": [
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         }
+        ]
+       },
+       {
+        "L": "a25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "P": [
+     {
+      "C": {
+       "L": "bc13539d15689"
+      }
+     },
+     {
+      "S": [
+       {
+        "L": "bc13539d15689"
+       },
+       {
+        "T": [
+         10,
+         5,
+         2,
+         1
+        ],
+        "kids": [
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "C": {
+           "L": "ba27df09b7ace"
+          }
+         },
+         {
+          "L": "ba27df09b7ace"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "L": "bc13539d15689"
+   },
+   {
+    "L": "B36"
+   },
+   {
+    "P": [
+     {
+      "L": "bade993cc2858"
+     },
+     {
+      "L": "bade993cc2858"
+     },
+     {
+      "S": [
+       {
+        "T": [
+         10,
+         5,
+         2,
+         1
+        ],
+        "kids": [
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         }
+        ]
+       },
+       {
+        "C": {
+         "L": "bc13539d15689"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tree_text": "B02040506141523242535[union[bc13539d15689,join[bc13539d15689,B010312[ba27df09b7ace,ba27df09b7ace,ba27df09b7ace,ba27df09b7ace],a25]],B36,union[bc13539d15689,join[B010312[ba27df09b7ace,ba27df09b7ace,ba27df09b7ace,ba27df09b7ace],a25]],union[co(bc13539d15689),join[bc13539d15689,B010312[ba27df09b7ace,ba27df09b7ace,co(ba27df09b7ace),ba27df09b7ace]]],bc13539d15689,B36,union[bade993cc2858,bade993cc2858,join[B010312[ba27df09b7ace,ba27df09b7ace,ba27df09b7ace,ba27df09b7ace],co(bc13539d15689)]]]",
+ "leaves": [
+  "B36",
+  "a25",
+  "ba27df09b7ace",
+  "bade993cc2858",
+  "bc13539d15689"
+ ],
+ "all_leaves_exact": false
+}

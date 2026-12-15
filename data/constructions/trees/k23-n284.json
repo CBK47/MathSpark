@@ -1,0 +1,157 @@
+{
+ "k": 23,
+ "n": 284,
+ "cap": 22,
+ "sha256": "463d54f707a47b00dbfd2f9e1756fa3d8ebe4c5925dc9abef1c2b20c7a40200a",
+ "tree": {
+  "S": [
+   {
+    "L": "lm4-10-25"
+   },
+   {
+    "T": [
+     12,
+     8,
+     1,
+     3
+    ],
+    "kids": [
+     {
+      "T": [
+       12,
+       8,
+       1,
+       3
+      ],
+      "kids": [
+       {
+        "L": "ba27df09b7ace"
+       },
+       {
+        "L": "ba27df09b7ace"
+       },
+       {
+        "L": "ba27df09b7ace"
+       },
+       {
+        "L": "ba27df09b7ace"
+       }
+      ]
+     },
+     {
+      "P": [
+       {
+        "L": "bade993cc2858"
+       },
+       {
+        "L": "K1"
+       },
+       {
+        "T": [
+         12,
+         8,
+         1,
+         3
+        ],
+        "kids": [
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "P": [
+       {
+        "L": "bc13539d15689"
+       },
+       {
+        "L": "a7"
+       },
+       {
+        "T": [
+         12,
+         8,
+         1,
+         3
+        ],
+        "kids": [
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "C": {
+           "L": "ba27df09b7ace"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "S": [
+       {
+        "T": [
+         10,
+         5,
+         2,
+         1
+        ],
+        "kids": [
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         }
+        ]
+       },
+       {
+        "P": [
+         {
+          "L": "bc13539d15689"
+         },
+         {
+          "L": "K1"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tree_text": "join[lm4-10-25,B020313[B020313[ba27df09b7ace,ba27df09b7ace,ba27df09b7ace,ba27df09b7ace],union[bade993cc2858,K1,B020313[ba27df09b7ace,ba27df09b7ace,ba27df09b7ace,ba27df09b7ace]],union[bc13539d15689,a7,B020313[ba27df09b7ace,ba27df09b7ace,ba27df09b7ace,co(ba27df09b7ace)]],join[B010312[ba27df09b7ace,ba27df09b7ace,ba27df09b7ace,ba27df09b7ace],union[bc13539d15689,K1]]]]",
+ "leaves": [
+  "K1",
+  "a7",
+  "ba27df09b7ace",
+  "bade993cc2858",
+  "bc13539d15689",
+  "lm4-10-25"
+ ],
+ "all_leaves_exact": true
+}

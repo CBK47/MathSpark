@@ -1,0 +1,154 @@
+{
+ "k": 28,
+ "n": 350,
+ "cap": 27,
+ "sha256": "47c3f0a4c840b72c068d67d111014f2707a311b7b2be5ccdbe750a2a955e317a",
+ "tree": {
+  "T": [
+   40,
+   36,
+   106,
+   53,
+   8,
+   15,
+   4
+  ],
+  "kids": [
+   {
+    "T": [
+     12,
+     8,
+     1,
+     3
+    ],
+    "kids": [
+     {
+      "L": "ba27df09b7ace"
+     },
+     {
+      "L": "ba27df09b7ace"
+     },
+     {
+      "L": "ba27df09b7ace"
+     },
+     {
+      "L": "ba27df09b7ace"
+     }
+    ]
+   },
+   {
+    "T": [
+     10,
+     5,
+     2,
+     1
+    ],
+    "kids": [
+     {
+      "L": "ba27df09b7ace"
+     },
+     {
+      "L": "ba27df09b7ace"
+     },
+     {
+      "L": "ba27df09b7ace"
+     },
+     {
+      "L": "ba27df09b7ace"
+     }
+    ]
+   },
+   {
+    "P": [
+     {
+      "L": "bc13539d15689"
+     },
+     {
+      "S": [
+       {
+        "L": "a69"
+       },
+       {
+        "T": [
+         10,
+         5,
+         2,
+         1
+        ],
+        "kids": [
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "P": [
+     {
+      "L": "bade993cc2858"
+     },
+     {
+      "S": [
+       {
+        "T": [
+         10,
+         5,
+         2,
+         1
+        ],
+        "kids": [
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         },
+         {
+          "L": "ba27df09b7ace"
+         }
+        ]
+       },
+       {
+        "L": "bade993cc2858"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "L": "b7e8e4ad534d2"
+   },
+   {
+    "L": "W31"
+   },
+   {
+    "L": "W31"
+   }
+  ]
+ },
+ "tree_text": "B030512152325263435[B020313[ba27df09b7ace,ba27df09b7ace,ba27df09b7ace,ba27df09b7ace],B010312[ba27df09b7ace,ba27df09b7ace,ba27df09b7ace,ba27df09b7ace],union[bc13539d15689,join[a69,B010312[ba27df09b7ace,ba27df09b7ace,ba27df09b7ace,ba27df09b7ace]]],union[bade993cc2858,join[B010312[ba27df09b7ace,ba27df09b7ace,ba27df09b7ace,ba27df09b7ace],bade993cc2858]],b7e8e4ad534d2,W31,W31]",
+ "leaves": [
+  "W31",
+  "a69",
+  "b7e8e4ad534d2",
+  "ba27df09b7ace",
+  "bade993cc2858",
+  "bc13539d15689"
+ ],
+ "all_leaves_exact": true
+}

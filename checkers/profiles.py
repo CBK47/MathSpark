@@ -99,7 +99,7 @@ def maximum(graph, blocks, neighbours, anchors):
 def main():
     for k, sizes in BLOCKS.items():
         n = sum(sizes) + (2 if k == 12 else 0)
-        path = Path(f"witnesses/k{k}-n{n}.g6")
+        path = Path(f"data/witnesses/k{k}-n{n}.g6")
         graph = nx.from_graph6_bytes(path.read_bytes().strip())
         if len(graph) != n:
             raise ValueError(f"{path}: expected {n} vertices")

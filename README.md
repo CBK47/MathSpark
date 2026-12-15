@@ -2,7 +2,7 @@
 
 Erdős problem #82 (Erdős, Fajtlowicz and Staton) concerns G(k): the least m such that every graph on m vertices has an induced regular subgraph on at least k vertices. Dyson and McKay write this as N≥k ([arXiv:2604.08215](https://arxiv.org/abs/2604.08215)). A graph on m vertices with no induced regular subgraph on k or more vertices shows that G(k) ≥ m + 1.
 
-This repository holds such graphs for k = 7 to 16, found by Connor Bridgeland-Knowles in October 2026 with AI-assisted search code. The repository also includes computational checkers, Lean 4 proofs for four individual graphs and general substitution results, including G(18) ≥ 159.
+This repository holds such graphs for k = 7 to 127, found by Connor Bridgeland-Knowles in October 2026 with AI-assisted search code. The repository also includes computational checkers, Lean 4 proofs for four individual graphs and general substitution results, including G(18) ≥ 159.
 
 ## Strongest witnesses in this repository
 
@@ -20,6 +20,10 @@ Each row links to one [graph6](https://users.cecs.anu.edu.au/~bdm/data/formats.t
 | 14 | [k14-n96.g6](data/witnesses/k14-n96.g6) | 96 | G(14) ≥ 97 | Exact module profiles | 13 Oct 2026 (private repository) |
 | 15 | [k15-n118.g6](data/witnesses/k15-n118.g6) | 118 | G(15) ≥ 119 | Exact module profiles | 17 Oct 2026 (private repository) |
 | 16 | [k16-n123.g6](data/witnesses/k16-n123.g6) | 123 | G(16) ≥ 124 | Exact module profiles | 17 Oct 2026 (private repository) |
+| 17 | [k17-n156.g6](data/witnesses/k17-n156.g6) | 156 | G(17) ≥ 157 | Exact module profiles (two programs); Lean proves the cap for an isomorphic graph | 17 Oct 2026 (private repository) |
+| 18 | [k18-n157.g6](data/witnesses/k18-n157.g6) | 157 | G(18) ≥ 158 | Exact module profiles (two programs) | 17 Oct 2026 (private repository) |
+
+Lean also proves G(18) ≥ 159 ([G18.lean](lean/MathSparkLean/G18.lean)) by adding two vertices to the k = 17 graph; that 158-vertex graph is not stored as a file. [data/witnesses/large/](data/witnesses/large/) has 94 constructed witnesses for k = 19 to 127, each confirmed by two programs and rebuildable from its construction tree. [data/README.md](data/README.md) describes every folder.
 
 ### Independently validated
 
@@ -84,6 +88,7 @@ print(r.search(dict(r.PARAMS, k=5, m=12), 20, print))
 
 ## More
 
+- `data/README.md`: what is in each data folder, including the extra k = 9 and 10 witnesses, the large witnesses and the construction blocks.
 - `METHOD.md`: how the search works and why it is fast.
 - `NEGATIVE-RESULTS.md`: what was tried and failed (extending 31-vertex graphs to 32, 37-vertex runs, small bases for a quadratic family), with the closest near-misses in `data/near-misses/`.
 - `lean/README.md`: the Lean proofs, including general substitution results and G(18) ≥ 159.
@@ -92,10 +97,11 @@ print(r.search(dict(r.PARAMS, k=5, m=12), 20, print))
 
 - The problem is due to Erdős, Fajtlowicz and Staton. G(1) to G(4) are due to Fajtlowicz and collaborators.
 - Dyson and McKay ([arXiv:2604.08215](https://arxiv.org/abs/2604.08215)) give G(5) = 17, G(6) ≥ 21 and G(7) ≥ 30, and the N≥k notation used here.
+- Some constructions use graphs from Dyson and McKay's published data ([users.cecs.anu.edu.au/~bdm/data](https://users.cecs.anu.edu.au/~bdm/data/)) as building blocks. The k = 14 and k = 16 witnesses each contain two copies of a 20-vertex graph from their set of graphs with no induced regular subgraph on 6 or more vertices. [data/constructions/README.md](data/constructions/README.md) lists every block and where it came from.
 - Search, checker and proof code were written with Claude (Anthropic), Codex (OpenAI) and Gemini (Google) models, directed by Connor Bridgeland-Knowles.
 
 `PROVENANCE.md` explains how this repository was cut from a private one and how the dates were kept.
 
 ## Licence
 
-Code (`checkers/`, `search/`, `lean/`) is under the MIT licence in `LICENSE`. Everything in `data/` (witness graphs, receipts, near-misses and construction blocks) is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): please credit Connor Bridgeland-Knowles if you use them.
+Code (`checkers/`, `search/`, `lean/`) is under the MIT licence in `LICENSE`. Everything in `data/` (witness graphs, receipts, near-misses and construction blocks) is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): please credit Connor Bridgeland-Knowles if you use them. Building blocks taken from Dyson and McKay's published data remain theirs; credit them for those (see `data/constructions/README.md`).

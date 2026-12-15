@@ -1,0 +1,8 @@
+capbb (checkers/bnb/capbb.c, exact branch and bound) on data/witnesses/extra/, 15 Dec 2026, Apple M5
+output: file n cap degree mask nodes, seconds
+k10-n44-b.g6 44 9 0 800006411b nodes=19230884 seconds=0.54
+k10-n44-c.g6 44 9 0 8880004409a nodes=24758168 seconds=0.43
+k10-n44-d.g6 44 9 0 4074909 nodes=22988126 seconds=0.41
+k10-n45.g6 45 9 0 8800064113 nodes=31927618 seconds=0.54
+k9-n42-b.g6 42 8 0 88000400da nodes=14342572 seconds=0.24
+k9-n43-b.g6 43 8 0 1c000060205 nodes=13583764 seconds=0.22

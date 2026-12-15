@@ -30,3 +30,13 @@ SHA-256 of each graph6 file, as committed:
 `k9-n50.g6`, the k = 11 to 16 graphs and `checkers/bnb/capbb.c` were added after the cut as a normal commit, so their date in this repository is 14 December 2026. The graph's first commit in the private repository is the date shown above, in the same commit as `k10-n54.g6`. For `k12-n78.g6` the earliest private commit of this exact file is 16 October; the project's own records give 14 October as its discovery date.
 
 Git dates can be set by whoever makes a commit, so they are supporting evidence only. Most of these graphs were also shared with other researchers soon after they were found, which gives independent dates outside this repository.
+
+## Added 15 December 2026
+
+| File | First commit in the private repository |
+|---|---|
+| `data/witnesses/k17-n156.g6`, `data/witnesses/k18-n157.g6` | 17 Oct 2026 |
+| `data/witnesses/extra/` (six graphs) | 12 Oct 2026 |
+| `data/witnesses/large/` (94 graphs) | 21 Oct 2026; the `found` column in `index.csv` gives the date each was found (17 to 19 Oct 2026) |
+
+These were added here as normal commits on 15 December 2026; the paths moved under `data/` the same day.

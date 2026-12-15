@@ -1,0 +1,47 @@
+{
+ "k": 19,
+ "n": 176,
+ "cap": 18,
+ "sha256": "96655c68fb9fbb190772276ad8a918742bad3e6c5f78e6da418647c86565b339",
+ "tree": {
+  "T": [
+   12,
+   4,
+   43,
+   53,
+   8,
+   76,
+   32
+  ],
+  "kids": [
+   {
+    "L": "ba27df09b7ace"
+   },
+   {
+    "L": "ba27df09b7ace"
+   },
+   {
+    "L": "k9n50"
+   },
+   {
+    "L": "ba27df09b7ace"
+   },
+   {
+    "L": "ba27df09b7ace"
+   },
+   {
+    "L": "W31"
+   },
+   {
+    "L": "W31"
+   }
+  ]
+ },
+ "tree_text": "B0203122325343556[ba27df09b7ace,ba27df09b7ace,k9n50,ba27df09b7ace,ba27df09b7ace,W31,W31]",
+ "leaves": [
+  "W31",
+  "ba27df09b7ace",
+  "k9n50"
+ ],
+ "all_leaves_exact": false
+}

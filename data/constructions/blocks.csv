@@ -1,0 +1,63 @@
+name,vertices,cap,profile_exact,origin,credit,graph6
+K1,1,1,True,Single vertex,standard,@
+a2,2,2,True,Small graph (networkx graph atlas #2),standard,A?
+a3,2,2,True,Small graph (networkx graph atlas #3),standard,A_
+a4,3,3,True,Small graph (networkx graph atlas #4),standard,B?
+a7,3,3,True,Small graph (networkx graph atlas #7),standard,Bw
+a14,4,2,True,Small graph (networkx graph atlas #14),standard,Ck
+bc13539d15689,4,2,True,Small graph (module of an earlier construction),standard,CR
+a25,5,3,True,Small graph (networkx graph atlas #25),standard,D@c
+bade993cc2858,5,3,True,Small graph (module of an earlier construction),standard,DJk
+a178,6,4,True,Small graph (networkx graph atlas #178),standard,En}?
+a69,6,4,True,Small graph (networkx graph atlas #69),standard,EGEG
+a1068,7,5,True,Small graph (networkx graph atlas #1068),standard,F~yOW
+a1167,7,5,True,Small graph (networkx graph atlas #1167),standard,FJnVW
+a1168,7,6,True,Small graph (networkx graph atlas #1168),standard,FLvbw
+a1170,7,7,True,Small graph (networkx graph atlas #1170),standard,FzM]W
+a1171,7,7,True,Small graph (networkx graph atlas #1171),standard,FFzn_
+a1181,7,4,True,Small graph (networkx graph atlas #1181),standard,Fbn]w
+a1182,7,5,True,Small graph (networkx graph atlas #1182),standard,FR\}w
+a1205,7,6,True,Small graph (networkx graph atlas #1205),standard,FJn^W
+a209,7,7,True,Small graph (networkx graph atlas #209),standard,F????
+a210,7,6,True,Small graph (networkx graph atlas #210),standard,F???G
+a223,7,4,True,Small graph (networkx graph atlas #223),standard,FOg?G
+a225,7,4,True,Small graph (networkx graph atlas #225),standard,FA?KG
+a251,7,4,True,Small graph (networkx graph atlas #251),standard,FMs??
+a261,7,4,True,Small graph (networkx graph atlas #261),standard,FH?gg
+a287,7,4,True,Small graph (networkx graph atlas #287),standard,Fh?GW
+a289,7,5,True,Small graph (networkx graph atlas #289),standard,Fhc?G
+a299,7,4,True,Small graph (networkx graph atlas #299),standard,Fes?G
+a311,7,5,True,Small graph (networkx graph atlas #311),standard,FHHGg
+a353,7,7,True,Small graph (networkx graph atlas #353),standard,FhCKG
+a375,7,5,True,Small graph (networkx graph atlas #375),standard,FbAbG
+a376,7,5,True,Small graph (networkx graph atlas #376),standard,FTgGg
+a440,7,5,True,Small graph (networkx graph atlas #440),standard,FHhGg
+a468,7,5,True,Small graph (networkx graph atlas #468),standard,Fhew?
+a471,7,6,True,Small graph (networkx graph atlas #471),standard,FtTg?
+a585,7,4,True,Small graph (networkx graph atlas #585),standard,Fn}??
+a591,7,4,True,Small graph (networkx graph atlas #591),standard,Fxv_?
+a592,7,4,True,Small graph (networkx graph atlas #592),standard,Flfo?
+a862,7,6,True,Small graph (networkx graph atlas #862),standard,FhuoW
+a878,7,5,True,Small graph (networkx graph atlas #878),standard,F{cZG
+a947,7,5,True,Small graph (networkx graph atlas #947),standard,FhdYw
+a998,7,5,True,Small graph (networkx graph atlas #998),standard,FL~Cg
+lm4-9-15,9,4,True,MathSpark: enumeration of graphs with cap at most 4,Connor Bridgeland-Knowles,HAIPS\V
+lm4-9-21,9,4,True,MathSpark: enumeration of graphs with cap at most 4,Connor Bridgeland-Knowles,H@LA[nl
+lm4-10-25,10,4,True,MathSpark: enumeration of graphs with cap at most 4,Connor Bridgeland-Knowles,I~z^MoyL?
+lm4-11-31,11,4,True,MathSpark: enumeration of graphs with cap at most 4,Connor Bridgeland-Knowles,J~ze}qsYOk?
+lm4-11-41,11,4,True,MathSpark: enumeration of graphs with cap at most 4,Connor Bridgeland-Knowles,J?CgxnVy~}_
+b7e8e4ad534d2,12,4,True,Induced subgraph of the Dyson and McKay block Q16,"Dyson, McKay",K?`H?fKr@fe]
+lm4-12-33,12,4,True,MathSpark: enumeration of graphs with cap at most 4,Connor Bridgeland-Knowles,K~ze}o{YSkCs
+lm4-12-43,12,4,True,MathSpark: enumeration of graphs with cap at most 4,Connor Bridgeland-Knowles,K?CilSvV^V~v
+ba27df09b7ace,16,4,True,Dyson and McKay: one of the 954 graphs in regsub_ge5.16.g6 (their published data),"Dyson, McKay",O?`H?fKr@fe]rJrFe^Xfn
+T20,20,5,True,Dyson and McKay: first graph of regsub_ge6.20some.g6 (their published data),"Dyson, McKay",S??GW_RHPSpdO[cpgjPTzXZuEzy}nx~\{
+A30,30,6,True,MathSpark: data/witnesses/k7-n30.g6,Connor Bridgeland-Knowles,]^xFPFr{pD_?PKGaKodd_mk@rhR}|}Tr{yzflllrBo|nPoJZM^c~kz~_IGsxLlM{IkCSDdsutO
+W31,31,6,True,MathSpark: data/witnesses/k7-n31.g6,Connor Bridgeland-Knowles,^??A_a?H?G`EGEAH@Cicg@EkGdac@wGV[CZZ\oxqc~e@Cl~GAr~DV|ztlZ~j|]|zu{N]|r{l~wew|ZW
+cat-61b808c08e4a,35,7,False,MathSpark: earlier construction (site catalogue),Connor Bridgeland-Knowles,bNxox_PDnnkPDFLMeq@{|GCOOYOgOFF}_`zPLCdghqpCFHD~F[\|etv|rIP~Nuvu|clwv~Q~jowwmjxCvcsm}]@NrHEc_p_@ARWw?
+B36,36,7,False,MathSpark: data/witnesses/k8-n36.g6,Connor Bridgeland-Knowles,cBxpWGTdBmkRDBD]eRB||DE??QOgOfSqri[~GEdcgzj_EH?~F^[\]}R|PAHPH~~}YdCY|uuRzSyZznx?ucunv[B~r?EcaPoPurZX@nJKnc
+cat-5184d8daaa42,44,8,False,MathSpark: earlier construction (site catalogue),Connor Bridgeland-Knowles,kh~~nf~~~}~x{N{N}Fn`x{?~oB~_Fn_FcN~~B~~w^~}`~~xB~~~B~~~`~~~g^~~xB~~o{N~~Bw^~}Fg^~}FcN~~?NB~~oBw^~}?]`~~w@x???N~~???N~~_??F~~g??@~~x?????????????G??????G??????C
+cat-8d8714e3421e,48,8,False,MathSpark: earlier construction (site catalogue),Connor Bridgeland-Knowles,oh~~ncNBw]`x{?{?}?N_@~~~~~~~~n~~c??N??Bo??^_?@}??Br??Br_?@xg??]X??B{???NoG??^_G??^_F~~o??~~{??N~~_??~~}??@~~{??N~~{??N~~}??Fn~~_?@x~~{???~~~o??B~~~_??Fn~~_??Ff~~o??{?~~{??N?N~~_?@w?~~}??F_@
+k9n50,50,8,False,MathSpark: data/witnesses/k9-n50.g6,Connor Bridgeland-Knowles,qh~~ncNBw]`x{?{?}?N_@~~~~~~~~n~~c??N??Bo??^_?@}??Br??Br_?@xg??]X??B{???NoG??^_G??^_F~~o??~~{??N~~_??~~}??@~~{??N~~{??N~~}??Fn~~_?@x~~{???~~~o??B~~~_??Fn~~_??Ff~~o??{?~~{??N?N~~_?@w?~~}??F_@RNrF~_??{w~^~o??_
+k10n54,54,9,False,MathSpark: data/witnesses/k10-n54.g6,Connor Bridgeland-Knowles,uh~~ncNBw]`x{?{?}?N_@?????G??G??F~~~~~~~~~}~~~x~~~o~~~o~~~wN~~}@~~{?B~~o?F~~_?F~~_?B~~o??~~{??N~~_?@~~}??G~~{??R~~{??d^~}??TN~~_?Pd~~{?@@r~~o?HK^~~_?GjV~~_?DVn~~o?EU|~~{?AEz~~~_?Jy~~~}??^v^????{???????{???_???]???G???F_??@?????Mn~??_N?H[v^w
+cat-f4aea5c5b10c,68,10,False,MathSpark: earlier construction (site catalogue),Connor Bridgeland-Knowles,~?@Ch~~ncNBw]`x?N?N_Fg@x~~~~~~~~n~~f~~~~~~~~~}~~~x~~{N~~{N~~}Fn~~`x~~{?~~~oB~~~_Fn~~_Ff~~~~~~~~~~~~~~~}~~~~~x~~{???~~{???~~}???N~~_??@~~{???~~~o??B~~~_??Fn~~_??Ff~~o???N~~{???B~~~_???]~~}???@x~~{????N~~{????N~~}????Fn~~_???@x??B~~o?????N~~???G??^~}???G??^~}???C??N~~???N??B~~o??Bw??^~}???]_?@~~w??@x??B~~o???N??B~~o???N_?@~~w???Fg??^~}???@x??B~~o????{??N~~????Bw??^~}????Fg??^~}????Fc
+cat-178da1fbaacc,72,10,False,MathSpark: data/witnesses/k11-n72.g6,Connor Bridgeland-Knowles,~?@Gh?GGCNBw]`x?N?N_Fg@xBo?N?G]?G]?CN~~B~~w^~}`~~xB~~~B~~~`~~~g^~~xB~~o{N~~Bw^~}Fg^~}FcN~~{?B~~~?G^~~w?`~~~_@???N~~???N~~_??F~~g??@~~x???N~~{???~~~w??@~~~g??@~~~c???~~{N???N~~Bw??@~~w]_??F~~`x???N~~{????N~~{?_??F~~}?G??@~~~_@B~~o?????N~~?????G^~}?????G^~}?????CN~~?????NB~~o????Bw^~}?????]`~~w????@xB~~o?????NB~~o?????N`~~w?????Fg^~}?????@xB~~o????Bo?N~~?????N?G^~}?????]?G^~}?????]?CN~~~~~~~~~~B~~~~~~~~~~w^~~~~~~~~~}`~~~~~~~~~~x
